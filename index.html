@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Armchin — Marketplace China → Armenia</title>
+  <title>ArmChin — Marketplace China → Armenia (1688 · Taobao · Poizon · Pinduoduo)</title>
+  <meta name="description" content="ArmChin — прямой выкуп и доставка товаров из Китая (1688, Taobao, Poizon, Pinduoduo) в Армению с фото-проверкой в Гуанчжоу и живым трекингом." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -34,8 +35,14 @@
       --warning-soft: rgba(217, 119, 6, 0.14);
       --danger: #DC2626;
       --danger-soft: rgba(220, 38, 38, 0.12);
+      --whatsapp: #16A34A;
+      --whatsapp-hover: #15803D;
+      --whatsapp-soft: rgba(22, 163, 74, 0.12);
+      --telegram: #0284C7;
+      --telegram-hover: #0369A1;
+      --telegram-soft: rgba(2, 132, 199, 0.12);
       --shadow-card: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 14px 30px -8px rgba(15, 23, 42, 0.14);
+      --shadow-hover: 0 16px 32px -10px rgba(15, 23, 42, 0.15);
     }
 
     [data-theme="dark"] {
@@ -62,17 +69,27 @@
       --warning-soft: rgba(245, 158, 11, 0.16);
       --danger: #F87171;
       --danger-soft: rgba(248, 113, 113, 0.16);
+      --whatsapp: #22C55E;
+      --whatsapp-hover: #16A34A;
+      --whatsapp-soft: rgba(34, 197, 94, 0.16);
+      --telegram: #38BDF8;
+      --telegram-hover: #0284C7;
+      --telegram-soft: rgba(56, 189, 248, 0.16);
       --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.5);
-      --shadow-hover: 0 16px 32px -8px rgba(0, 0, 0, 0.65);
+      --shadow-hover: 0 18px 36px -8px rgba(0, 0, 0, 0.68);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .bg-main { background-color: var(--bg-main); }
@@ -87,10 +104,39 @@
     .btn-accent {
       background-color: var(--accent);
       color: var(--accent-text);
-      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
     }
     .btn-accent:hover { background-color: var(--accent-hover); }
     .btn-accent:active { transform: scale(0.98); }
+
+    .btn-whatsapp {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .btn-whatsapp:hover { background-color: #15803D; }
+    .btn-whatsapp:active { transform: scale(0.98); }
+
+    .btn-whatsapp-soft {
+      background-color: var(--whatsapp-soft);
+      color: var(--whatsapp);
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .btn-whatsapp-soft:hover {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      border-color: #16A34A;
+    }
+    .btn-whatsapp-soft:active { transform: scale(0.98); }
+
+    .btn-telegram {
+      background-color: #0284C7;
+      color: #FFFFFF;
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .btn-telegram:hover { background-color: #0369A1; }
+    .btn-telegram:active { transform: scale(0.98); }
 
     .btn-promo {
       background: linear-gradient(135deg, #FF5722, #FF2E63);
@@ -104,9 +150,10 @@
       background-color: var(--bg-subtle);
       color: var(--text-primary);
       border: 1px solid var(--border-main);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
     .btn-subtle:hover { border-color: var(--accent); }
+    .btn-subtle:active { transform: scale(0.98); }
 
     .input-field {
       background-color: var(--bg-main);
@@ -145,12 +192,32 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-card);
-      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.22s ease;
     }
-    .product-card:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow-hover);
-      transform: translateY(-3px);
+    @media (hover: hover) {
+      .product-card:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Skeleton Shimmer & Smooth Image Reveal */
+    @keyframes shimmerMove {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .img-skeleton {
+      background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border-soft) 50%, var(--bg-subtle) 75%);
+      background-size: 200% 100%;
+      animation: shimmerMove 1.4s ease-in-out infinite;
+    }
+    .img-smooth {
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .img-smooth.is-loaded {
+      opacity: 1;
     }
 
     .cat-tile {
@@ -174,6 +241,11 @@
     .badge-warning { background: var(--warning-soft); color: var(--warning); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
 
+    .row-photo-failed {
+      background-color: rgba(220, 38, 38, 0.08) !important;
+      outline: 1px solid rgba(220, 38, 38, 0.38);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -185,28 +257,63 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0.7; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
     .toast-anim { animation: slideUp 0.2s ease-out forwards; }
+    .modal-anim { animation: popIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    .drawer-anim { animation: slideLeft 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased pb-16 lg:pb-0">
+<body class="min-h-screen flex flex-col antialiased pb-20 lg:pb-0">
 
-  <!-- ==================== TOP UTILITY STRIP (DESKTOP) ==================== -->
-  <div class="hidden sm:block bg-subtle border-b border-soft text-[11px] text-secondary">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-4 truncate">
-        <span class="font-semibold text-primary flex items-center gap-1">
-          <span>📍</span> <span id="uiTopCity"></span>
+  <!-- ==================== TOP INFORMATION & CONTACTS BAR ==================== -->
+  <div class="bg-subtle border-b border-soft text-[11px] text-secondary">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-semibold text-primary flex items-center gap-1 truncate">
+          <span>📍</span> <span id="uiTopCity" class="truncate"></span>
         </span>
-        <span class="hidden md:inline text-muted">|</span>
-        <span id="uiTopPromise" class="hidden md:inline truncate"></span>
+        <span class="hidden xl:inline text-muted">|</span>
+        <span id="uiTopPromise" class="hidden xl:inline truncate"></span>
       </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="#buyout" data-action="nav-store" id="uiTopBuyout" class="hover:text-primary font-medium transition"></a>
-        <a href="#tracker" data-action="nav-store" id="uiTopTrack" class="hover:text-primary font-medium transition"></a>
-        <div class="flex items-center bg-card border border-main rounded-lg p-0.5">
-          <button data-action="set-locale" data-locale="ru" id="locBtnTop-ru" class="px-2 py-0.5 text-[11px] font-bold rounded-md transition">₽ RU</button>
-          <button data-action="set-locale" data-locale="hy" id="locBtnTop-hy" class="px-2 py-0.5 text-[11px] font-bold rounded-md transition">֏ HY</button>
-          <button data-action="set-locale" data-locale="en" id="locBtnTop-en" class="px-2 py-0.5 text-[11px] font-bold rounded-md transition">$ EN</button>
+
+      <!-- Clickable Direct Contact Links (Telegram, WhatsApp, Phone, Email) -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar max-w-full py-0.5">
+        <a id="topTgLink" href="https://t.me/+D9vvdtmQziY1M2Ji" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-card border border-main hover:border-sky-500 text-primary font-semibold transition shrink-0">
+          <svg class="w-3 h-3 text-sky-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <span id="uiTopTgLabel">Telegram</span>
+        </a>
+        <a id="topWaLink" href="https://wa.me/37496170410" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-card border border-main hover:border-emerald-500 text-primary font-semibold transition shrink-0">
+          <svg class="w-3 h-3 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 0C5.385 0 0 5.388 0 12.036c0 2.123.553 4.195 1.604 6.02L.057 24l6.101-1.599a11.99 11.99 0 0 0 5.873 1.547h.005c6.644 0 12.03-5.388 12.03-12.036C24.066 5.388 18.678 0 12.031 0zm6.564 17.12c-.277.781-1.624 1.495-2.253 1.589-.578.086-1.31.122-2.115-.134-.488-.155-1.114-.363-1.915-.709-3.368-1.454-5.568-4.844-5.736-5.069-.168-.224-1.37-1.823-1.37-3.477 0-1.654.866-2.467 1.174-2.804.308-.336.671-.42.895-.42.224 0 .447.002.643.012.206.01.482-.078.754.576.279.672.95 2.326 1.034 2.494.084.168.14.364.028.588-.112.224-.168.364-.336.56-.168.196-.353.438-.503.588-.168.168-.343.35-.147.686.196.336.87 1.435 1.868 2.325 1.283 1.144 2.364 1.499 2.7 1.667.336.168.531.14.727-.084.196-.224.839-.98 1.063-1.316.224-.336.447-.28.755-.168.308.112 1.957.923 2.293 1.091.336.168.56.252.643.392.084.14.084.812-.193 1.593z"/></svg>
+          <span>+374 96 170 410</span>
+        </a>
+        <a href="tel:+37493170410"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-card border border-main hover:border-teal-500 text-primary font-semibold transition shrink-0">
+          <span>📞</span>
+          <span>+374 93 170 410</span>
+        </a>
+        <a href="mailto:armchin.store888@yahoo.com"
+          class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-card border border-main hover:border-teal-500 text-primary font-semibold transition shrink-0">
+          <span>✉️</span>
+          <span>armchin.store888@yahoo.com</span>
+        </a>
+
+        <div class="hidden sm:flex items-center gap-2.5 pl-1">
+          <a href="#buyout" data-action="nav-store" id="uiTopBuyout" class="hover:text-primary font-medium transition whitespace-nowrap"></a>
+          <a href="#tracker" data-action="nav-store" id="uiTopTrack" class="hover:text-primary font-medium transition whitespace-nowrap"></a>
+          <div class="flex items-center bg-card border border-main rounded-lg p-0.5">
+            <button data-action="set-locale" data-locale="ru" id="locBtnTop-ru" class="px-2 py-0.5 text-[11px] font-bold rounded-md transition">₽ RU</button>
+            <button data-action="set-locale" data-locale="hy" id="locBtnTop-hy" class="px-2 py-0.5 text-[11px] font-bold rounded-md transition">֏ HY</button>
+            <button data-action="set-locale" data-locale="en" id="locBtnTop-en" class="px-2 py-0.5 text-[11px] font-bold rounded-md transition">$ EN</button>
+          </div>
         </div>
       </div>
     </div>
@@ -227,7 +334,7 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-black tracking-tight text-lg sm:text-xl text-primary leading-none">Armchin</span>
+              <span class="font-black tracking-tight text-lg sm:text-xl text-primary leading-none">ArmChin</span>
               <span class="hidden xl:inline-block text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded-md badge-promo">DIRECT</span>
             </div>
             <p id="uiBrandSub" class="text-[10px] text-secondary leading-none mt-0.5 hidden sm:block"></p>
@@ -244,7 +351,7 @@
         <div class="flex-1 max-w-2xl relative hidden md:block">
           <div class="flex items-center rounded-2xl border-2 transition overflow-hidden bg-main" style="border-color: var(--accent);">
             <input id="headerSearchInput" type="search" class="w-full px-4 py-2 bg-transparent text-sm text-primary focus:outline-none" />
-            <button data-action="focus-catalog" class="px-5 py-2 btn-accent text-sm font-bold flex items-center gap-1.5 shrink-0">
+            <button data-action="focus-catalog" aria-label="Search" class="px-5 py-2 btn-accent text-sm font-bold flex items-center gap-1.5 shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </button>
           </div>
@@ -284,7 +391,7 @@
           </button>
 
           <!-- Cart Button -->
-          <button data-action="open-cart" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl btn-accent text-xs sm:text-sm font-bold shadow-sm">
+          <button data-action="open-cart" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl btn-accent text-xs sm:text-sm font-bold shadow-sm">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
             </svg>
@@ -327,17 +434,19 @@
           <div class="relative z-10 flex flex-wrap items-center gap-2.5">
             <a href="#catalog" id="uiHeroCta1" class="px-5 py-2.5 sm:py-3 rounded-xl bg-white text-slate-900 hover:bg-teal-50 font-extrabold text-xs sm:text-sm shadow-sm transition"></a>
             <a href="#buyout" id="uiHeroCta2" class="px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs sm:text-sm backdrop-blur-sm transition"></a>
+            <a href="https://t.me/+D9vvdtmQziY1M2Ji" target="_blank" rel="noopener noreferrer" id="uiHeroCtaTg" class="px-4 py-2.5 sm:py-3 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 text-white border border-sky-300/30 font-bold text-xs sm:text-sm backdrop-blur-sm transition inline-flex items-center gap-1.5"></a>
           </div>
         </div>
 
         <!-- Side Quick-Action Marketplace Cards -->
-        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+        <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
           <a href="#buyout" class="bg-card border border-main hover:border-teal-500 rounded-3xl p-4 sm:p-5 flex flex-col justify-between transition shadow-sm group">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap gap-1">
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md plat-1688">1688</span>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md plat-Taobao">Taobao</span>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md plat-Poizon">Poizon</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md plat-Pinduoduo">PDD</span>
               </div>
               <span class="text-lg group-hover:translate-x-0.5 transition">→</span>
             </div>
@@ -348,9 +457,9 @@
           </a>
 
           <div class="bg-card border border-main rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg badge-success">🛡️ QC Guangzhou</span>
-              <span class="text-xs font-bold text-secondary">7–14 d.</span>
+              <a id="sideWaSupport" href="https://wa.me/37496170410" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg btn-whatsapp-soft">WhatsApp 24/7</a>
             </div>
             <div class="mt-3">
               <h2 id="uiSideCard2Title" class="text-sm sm:text-base font-extrabold text-primary leading-snug"></h2>
@@ -371,8 +480,8 @@
 
     <!-- CATALOG (100 MARKETPLACE PRODUCTS) -->
     <section id="catalog" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-8">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-        <div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+        <div class="min-w-0">
           <div class="flex items-center gap-2.5 flex-wrap">
             <h2 id="uiCatTitle" class="text-xl sm:text-2xl font-black text-primary tracking-tight"></h2>
             <span id="catalogCountPill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-subtle text-secondary border border-main"></span>
@@ -380,15 +489,15 @@
           <p id="uiCatSub" class="text-xs sm:text-sm text-secondary mt-0.5"></p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Source Platform Quick Filter -->
-          <div id="platformFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-          <select id="sortSelect" class="px-3.5 py-2 rounded-xl input-field text-xs sm:text-sm font-semibold"></select>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+          <!-- Source Platform Quick Filter (Touch-Scrollable on Mobile) -->
+          <div id="platformFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0"></div>
+          <select id="sortSelect" class="px-3.5 py-2 rounded-xl input-field text-xs sm:text-sm font-semibold shrink-0"></select>
         </div>
       </div>
 
       <!-- Tier & Favorites Filter Bar -->
-      <div id="tierPills" class="flex flex-wrap items-center gap-2 mb-5"></div>
+      <div id="tierPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-5"></div>
 
       <!-- Product Grid (Marketplace Density: 2 mobile, 3 tablet, 4 desktop, 5 wide) -->
       <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4"></div>
@@ -399,61 +508,71 @@
 
     <!-- BUYOUT BY LINK CALCULATOR -->
     <section id="buyout" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
-      <div class="bg-card border border-main rounded-3xl p-5 sm:p-8 lg:p-10 shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7 space-y-4">
+      <div class="bg-card border border-main rounded-3xl p-4 sm:p-8 lg:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          <div class="lg:col-span-7 space-y-4 min-w-0">
             <div>
               <span id="uiCalcTag" class="inline-block text-xs font-extrabold uppercase tracking-wider mb-1" style="color:var(--accent)"></span>
               <h2 id="uiCalcTitle" class="text-2xl sm:text-3xl font-black text-primary"></h2>
-              <p id="uiCalcSub" class="text-sm text-secondary mt-1"></p>
+              <p id="uiCalcSub" class="text-xs sm:text-sm text-secondary mt-1"></p>
             </div>
             <div id="calcPlatformPills" class="flex flex-wrap gap-2"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="sm:col-span-2">
-                <label id="uiCalcLblUrl" class="block text-xs font-semibold text-secondary mb-1"></label>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label id="uiCalcLblUrl" for="calcUrl" class="block text-xs font-semibold text-secondary"></label>
+                  <span id="calcAutoDetectBadge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-md badge-success"></span>
+                </div>
                 <input id="calcUrl" type="url" placeholder="https://detail.1688.com/offer/..." class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
               </div>
               <div class="sm:col-span-2">
-                <label id="uiCalcLblName" class="block text-xs font-semibold text-secondary mb-1"></label>
+                <label id="uiCalcLblName" for="calcItemName" class="block text-xs font-semibold text-secondary mb-1"></label>
                 <input id="calcItemName" type="text" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
               </div>
               <div>
-                <label id="uiCalcLblCny" class="block text-xs font-semibold text-secondary mb-1"></label>
+                <label id="uiCalcLblCny" for="calcCny" class="block text-xs font-semibold text-secondary mb-1"></label>
                 <input id="calcCny" type="number" min="1" step="1" value="85" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label id="uiCalcLblQty" class="block text-xs font-semibold text-secondary mb-1"></label>
+                  <label id="uiCalcLblQty" for="calcQty" class="block text-xs font-semibold text-secondary mb-1"></label>
                   <input id="calcQty" type="number" min="1" max="99" step="1" value="1" class="w-full px-3 py-2.5 rounded-xl input-field text-sm" />
                 </div>
                 <div>
-                  <label id="uiCalcLblWeight" class="block text-xs font-semibold text-secondary mb-1"></label>
+                  <label id="uiCalcLblWeight" for="calcWeight" class="block text-xs font-semibold text-secondary mb-1"></label>
                   <input id="calcWeight" type="number" min="0.05" max="100" step="0.05" value="0.35" class="w-full px-3 py-2.5 rounded-xl input-field text-sm" />
                 </div>
               </div>
               <div class="sm:col-span-2">
-                <label id="uiCalcLblContact" class="block text-xs font-semibold text-secondary mb-1"></label>
+                <label id="uiCalcLblContact" for="calcContact" class="block text-xs font-semibold text-secondary mb-1"></label>
                 <input id="calcContact" type="text" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-subtle border border-main rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="lg:col-span-5 bg-subtle border border-main rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-w-0">
             <div>
-              <div class="flex items-center justify-between pb-3.5 border-b border-main">
+              <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-main">
                 <span id="uiCalcSummaryTitle" class="text-sm font-bold text-primary"></span>
-                <span id="calcTierBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg badge-success"></span>
+                <span id="calcTierBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg badge-success shrink-0"></span>
               </div>
               <div id="calcBreakdown" class="space-y-3 py-4 text-sm"></div>
               <div class="pt-3.5 border-t border-main">
-                <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline justify-between gap-2 flex-wrap">
                   <span id="uiCalcTotalLbl" class="text-sm font-bold text-primary"></span>
                   <span id="calcTotalVal" class="text-2xl sm:text-3xl font-black" style="color:var(--accent)"></span>
                 </div>
                 <p id="uiCalcNote" class="text-xs text-secondary mt-1.5"></p>
               </div>
             </div>
-            <button data-action="submit-buyout" id="uiCalcSubmitBtn" class="mt-5 w-full py-3.5 px-5 rounded-xl btn-accent font-bold text-sm shadow-sm"></button>
+
+            <div class="mt-5 space-y-2.5">
+              <button data-action="submit-buyout" id="uiCalcSubmitBtn" class="w-full py-3.5 px-5 rounded-xl btn-accent font-bold text-sm shadow-sm"></button>
+              <button data-action="calc-wa-direct" id="uiCalcWaBtn" class="w-full py-3 px-4 rounded-xl btn-whatsapp font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2"></button>
+            </div>
+
+            <!-- Post-Buyout Order Confirmation & 1-Click Manager Contact -->
+            <div id="calcOrderConfirm" class="hidden mt-4 pt-4 border-t border-main"></div>
           </div>
         </div>
       </div>
@@ -461,28 +580,28 @@
 
     <!-- LIVE ORDER TRACKER -->
     <section id="tracker" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
-      <div class="bg-card border border-main rounded-3xl p-5 sm:p-8 shadow-sm">
+      <div class="bg-card border border-main rounded-3xl p-4 sm:p-8 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
             <h2 id="uiTrackTitle" class="text-2xl font-black text-primary"></h2>
             <p id="uiTrackSub" class="text-sm text-secondary mt-1"></p>
           </div>
           <div class="flex items-center gap-2 w-full md:w-auto">
-            <input id="trackInput" type="text" placeholder="AC-84920" class="flex-1 md:w-64 px-4 py-2.5 rounded-xl input-field text-sm uppercase font-mono" />
-            <button data-action="track-order" id="uiTrackBtn" class="px-5 py-2.5 rounded-xl btn-accent text-sm font-bold"></button>
+            <input id="trackInput" type="text" placeholder="AC-84920" class="flex-1 md:w-64 min-w-0 px-4 py-2.5 rounded-xl input-field text-sm uppercase font-mono" />
+            <button data-action="track-order" id="uiTrackBtn" class="px-5 py-2.5 rounded-xl btn-accent text-sm font-bold shrink-0"></button>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 mb-5">
           <span id="uiTrackDemos" class="text-xs font-semibold text-secondary"></span>
           <div id="trackDemoChips" class="flex flex-wrap gap-2"></div>
         </div>
-        <div id="trackResult" class="hidden bg-subtle border border-main rounded-2xl p-5"></div>
+        <div id="trackResult" class="hidden bg-subtle border border-main rounded-2xl p-4 sm:p-5"></div>
       </div>
     </section>
   </main>
 
   <!-- ==================== ADMIN AUTOMATION PANEL ==================== -->
-  <main id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 pb-20">
+  <main id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 pb-24">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-main">
       <div>
         <h1 id="uiAdmTitle" class="text-2xl sm:text-3xl font-black text-primary"></h1>
@@ -502,7 +621,7 @@
     <!-- TAB 1: ORDERS & BUYER SHEET -->
     <section id="admPanel-orders" class="space-y-6">
       <div id="admKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-      <div class="bg-card border border-main rounded-2xl p-5">
+      <div class="bg-card border border-main rounded-2xl p-4 sm:p-5">
         <h2 id="uiAdmOrdersHeading" class="text-lg font-bold text-primary mb-4"></h2>
         <div id="admOrdersList" class="space-y-4"></div>
       </div>
@@ -511,7 +630,7 @@
     <!-- TAB 2: PRICING & PROFIT AUDIT (15% / 10%) -->
     <section id="admPanel-pricing" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-card border border-main rounded-2xl p-6 space-y-4">
+        <div class="lg:col-span-6 bg-card border border-main rounded-2xl p-5 sm:p-6 space-y-4">
           <h2 id="uiAdmPriceHeading" class="text-lg font-bold text-primary"></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
@@ -546,7 +665,7 @@
           <button data-action="save-pricing" id="uiSavePricingBtn" class="w-full sm:w-auto px-6 py-3 rounded-xl btn-accent font-bold text-sm"></button>
         </div>
 
-        <div class="lg:col-span-6 bg-card border border-main rounded-2xl p-6">
+        <div class="lg:col-span-6 bg-card border border-main rounded-2xl p-5 sm:p-6">
           <h3 id="uiAuditHeading" class="text-lg font-bold text-primary mb-3"></h3>
           <div id="profitAuditSummary" class="space-y-3 text-sm"></div>
         </div>
@@ -559,27 +678,31 @@
 
       <!-- Bulk 1688 / Taobao / Poizon / Pinduoduo Live Photo Sync Panel -->
       <div class="bg-card border border-main rounded-2xl p-5 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-primary">📷 1688 / Taobao / Poizon / Pinduoduo — Синхронизация фото из магазина</h3>
-            <p class="text-xs text-secondary mt-0.5">Все изображения используют <code class="px-1 py-0.5 rounded bg-subtle">referrerpolicy="no-referrer"</code>, поэтому прямые ссылки с <code class="px-1 py-0.5 rounded bg-subtle">cbu01.alicdn.com</code>, <code class="px-1 py-0.5 rounded bg-subtle">img.alicdn.com</code>, <code class="px-1 py-0.5 rounded bg-subtle">cdn.poizon.com</code> и <code class="px-1 py-0.5 rounded bg-subtle">yangkeduo.com</code> загружаются без блокировки. Вставьте строки вида <strong>ID | URL фото | URL карточки (опц.)</strong>:</p>
+            <h3 class="text-sm sm:text-base font-extrabold text-primary">📷 1688 / Taobao / Poizon / Pinduoduo — Синхронизация и Runtime-проверка фото</h3>
+            <p class="text-xs text-secondary mt-0.5">Все изображения загружаются с <code class="px-1 py-0.5 rounded bg-subtle">referrerpolicy="no-referrer"</code> и автоповтором при сбое сети. Прямые CDN-ссылки (<code class="px-1 py-0.5 rounded bg-subtle">cbu01.alicdn.com</code>, <code class="px-1 py-0.5 rounded bg-subtle">img.alicdn.com</code>, <code class="px-1 py-0.5 rounded bg-subtle">cdn.poizon.com</code>, <code class="px-1 py-0.5 rounded bg-subtle">pddpic.com</code>) работают напрямую. Формат импорта: <strong>ID | URL фото | URL товара (опц.)</strong></p>
           </div>
-          <button data-action="toggle-bulk-sync" class="px-3.5 py-2 rounded-xl btn-subtle text-xs font-bold shrink-0">⚡ Массовый импорт URL</button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button data-action="probe-all-photos" class="px-3.5 py-2 rounded-xl btn-subtle text-xs font-bold">🔍 Проверить 100 фото</button>
+            <button data-action="toggle-bulk-sync" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold">⚡ Массовый импорт URL</button>
+          </div>
         </div>
         <div id="bulkPhotoSyncBox" class="hidden space-y-2.5 pt-2 border-t border-soft">
-          <textarea id="bulkPhotoInput" rows="4" placeholder="1 | https://cbu01.alicdn.com/img/ibank/...jpg | https://detail.1688.com/offer/123456.html&#10;2 | https://img.alicdn.com/bao/uploaded/...jpg" class="w-full p-3 rounded-xl input-field text-xs font-mono"></textarea>
+          <textarea id="bulkPhotoInput" rows="4" placeholder="1 | https://cbu01.alicdn.com/img/ibank/...jpg | https://detail.1688.com/offer/123456.html&#10;2 | https://img.alicdn.com/bao/uploaded/...jpg | https://item.taobao.com/item.htm?id=98765" class="w-full p-3 rounded-xl input-field text-xs font-mono"></textarea>
           <div class="flex flex-wrap items-center gap-2">
             <button data-action="apply-bulk-photos" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">Применить ссылки к каталогу</button>
-            <span class="text-[11px] text-secondary">После вставки статус товара автоматически обновится на «✅ Фото с площадки»</span>
+            <span class="text-[11px] text-secondary">Поддерживаются разделители <code class="px-1 rounded bg-subtle">|</code>, <code class="px-1 rounded bg-subtle">;</code> и Tab (вставка из Excel / Google Таблиц).</span>
           </div>
         </div>
       </div>
 
-      <div class="bg-card border border-main rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div class="bg-card border border-main rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <h2 id="uiAdmCatListTitle" class="text-lg font-bold text-primary"></h2>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="admCatSearch" type="search" placeholder="Search..." class="px-3.5 py-2 rounded-xl input-field text-xs w-48" />
+            <button data-action="toggle-broken-only" id="admBrokenFilterBtn" class="px-3 py-2 rounded-xl btn-subtle text-xs font-semibold">⚠️ Только с ошибкой фото</button>
+            <input id="admCatSearch" type="search" placeholder="ID, название, площадка..." class="px-3.5 py-2 rounded-xl input-field text-xs w-48" />
             <button data-action="export-json" class="px-3.5 py-2 rounded-xl btn-subtle text-xs font-semibold">⬇️ Export JSON</button>
             <label class="px-3.5 py-2 rounded-xl btn-subtle text-xs font-semibold cursor-pointer">
               ⬆️ Import JSON
@@ -588,11 +711,11 @@
           </div>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[880px] text-sm">
+          <table class="w-full text-left border-collapse min-w-[920px] text-sm">
             <thead>
               <tr class="border-b border-main text-xs text-secondary">
                 <th class="py-2.5 pr-3">Product &amp; Store</th>
-                <th class="py-2.5 px-2">Photo Source</th>
+                <th class="py-2.5 px-2">Photo &amp; Runtime Status</th>
                 <th class="py-2.5 px-2">Cost ¥</th>
                 <th class="py-2.5 px-2">Retail</th>
                 <th class="py-2.5 px-2">Net Margin</th>
@@ -609,24 +732,36 @@
     <!-- TAB 4: INTEGRATIONS & SECURITY -->
     <section id="admPanel-integrations" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-card border border-main rounded-2xl p-6 space-y-4">
+        <div class="lg:col-span-7 bg-card border border-main rounded-2xl p-5 sm:p-6 space-y-4">
           <h2 id="uiAdmSecTitle" class="text-lg font-bold text-primary"></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-xs font-semibold text-secondary mb-1">Telegram Bot Token</label>
+              <label class="block text-xs font-semibold text-secondary mb-1">WhatsApp Business (Заказы и поддержка)</label>
+              <input id="secWhatsapp" type="text" placeholder="+37496170410" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-secondary mb-1">Телефон для звонков</label>
+              <input id="secPhoneCall" type="text" placeholder="+37493170410" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-secondary mb-1">Telegram-канал ArmChin</label>
+              <input id="secTgChannel" type="url" placeholder="https://t.me/+D9vvdtmQziY1M2Ji" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-secondary mb-1">Email поддержки</label>
+              <input id="secEmail" type="email" placeholder="armchin.store888@yahoo.com" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-secondary mb-1">Telegram Bot Token (уведомления)</label>
               <input id="secTgToken" type="text" placeholder="123456:ABC..." class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-secondary mb-1">Telegram Chat ID</label>
               <input id="secTgChat" type="text" placeholder="123456789" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-secondary mb-1">Google Sheets Webhook URL</label>
               <input id="secSheets" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-secondary mb-1">WhatsApp Business Number</label>
-              <input id="secWhatsapp" type="text" placeholder="+37493170410" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
             </div>
           </div>
           <div class="flex items-center gap-3 pt-1">
@@ -641,7 +776,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-card border border-main rounded-2xl p-6">
+        <div class="lg:col-span-5 bg-card border border-main rounded-2xl p-5 sm:p-6">
           <h3 class="text-lg font-bold text-primary mb-3">Security &amp; Store Sync Status</h3>
           <div id="securityAuditList" class="space-y-2.5 text-sm"></div>
         </div>
@@ -651,17 +786,17 @@
 
   <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
   <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm" data-action="close-modal-bg">
-    <div class="bg-card border border-main rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-7" id="productModalBody"></div>
+    <div class="modal-anim bg-card border border-main rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-4 sm:p-7" id="productModalBody"></div>
   </div>
 
   <!-- ==================== ADMIN EDIT PRODUCT MODAL ==================== -->
   <div id="editModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm" data-action="close-edit-bg">
-    <div class="bg-card border border-main rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6" id="editModalBody"></div>
+    <div class="modal-anim bg-card border border-main rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6" id="editModalBody"></div>
   </div>
 
   <!-- ==================== ADMIN PIN MODAL ==================== -->
   <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-card border border-main rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+    <div class="modal-anim bg-card border border-main rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <h3 class="text-lg font-bold text-primary">Admin PIN Required</h3>
       <p class="text-xs text-secondary">Demo PIN: <strong class="text-primary">1234</strong></p>
       <input id="pinInput" type="password" maxlength="8" placeholder="••••" class="w-full px-4 py-2.5 rounded-xl input-field text-center text-lg tracking-widest font-mono" />
@@ -674,17 +809,33 @@
 
   <!-- ==================== CART DRAWER ==================== -->
   <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm" data-action="close-cart-bg">
-    <div class="bg-card border-l border-main w-full max-w-md h-full flex flex-col shadow-2xl">
+    <div class="drawer-anim bg-card border-l border-main w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-5 py-4 border-b border-main">
         <h3 id="uiCartTitle" class="text-lg font-bold text-primary"></h3>
         <button data-action="close-cart" class="p-2 rounded-xl btn-subtle text-sm font-bold">✕</button>
       </div>
-      <div id="cartBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div id="cartBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
     </div>
   </div>
 
+  <!-- ==================== FLOATING QUICK-CONTACT WIDGET (WHATSAPP + TELEGRAM) ==================== -->
+  <div id="floatingQuickContact" class="fixed bottom-20 lg:bottom-6 right-3 sm:right-5 z-30 flex flex-col items-end gap-2">
+    <a id="fabTgBtn" href="https://t.me/+D9vvdtmQziY1M2Ji" target="_blank" rel="noopener noreferrer"
+      aria-label="Telegram Channel ArmChin"
+      class="group flex items-center gap-2 pl-3 pr-3.5 py-2.5 rounded-full btn-telegram shadow-lg hover:shadow-xl">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span id="uiFabTg" class="text-[11px] sm:text-xs font-extrabold tracking-tight">Telegram</span>
+    </a>
+    <a id="fabWaBtn" href="https://wa.me/37496170410" target="_blank" rel="noopener noreferrer"
+      aria-label="WhatsApp Support ArmChin"
+      class="group flex items-center gap-2 pl-3 pr-3.5 py-2.5 rounded-full btn-whatsapp shadow-lg hover:shadow-xl">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 0C5.385 0 0 5.388 0 12.036c0 2.123.553 4.195 1.604 6.02L.057 24l6.101-1.599a11.99 11.99 0 0 0 5.873 1.547h.005c6.644 0 12.03-5.388 12.03-12.036C24.066 5.388 18.678 0 12.031 0zm6.564 17.12c-.277.781-1.624 1.495-2.253 1.589-.578.086-1.31.122-2.115-.134-.488-.155-1.114-.363-1.915-.709-3.368-1.454-5.568-4.844-5.736-5.069-.168-.224-1.37-1.823-1.37-3.477 0-1.654.866-2.467 1.174-2.804.308-.336.671-.42.895-.42.224 0 .447.002.643.012.206.01.482-.078.754.576.279.672.95 2.326 1.034 2.494.084.168.14.364.028.588-.112.224-.168.364-.336.56-.168.196-.353.438-.503.588-.168.168-.343.35-.147.686.196.336.87 1.435 1.868 2.325 1.283 1.144 2.364 1.499 2.7 1.667.336.168.531.14.727-.084.196-.224.839-.98 1.063-1.316.224-.336.447-.28.755-.168.308.112 1.957.923 2.293 1.091.336.168.56.252.643.392.084.14.084.812-.193 1.593z"/></svg>
+      <span id="uiFabWa" class="text-[11px] sm:text-xs font-extrabold tracking-tight">WhatsApp</span>
+    </a>
+  </div>
+
   <!-- ==================== TOASTS ==================== -->
-  <div id="toastContainer" class="fixed bottom-20 lg:bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-44 lg:bottom-28 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
   <!-- ==================== MOBILE MARKETPLACE BOTTOM NAV ==================== -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-header border-t border-main h-16 px-2 flex items-center justify-around">
@@ -707,17 +858,70 @@
     <button data-action="open-cart" class="relative flex flex-col items-center justify-center gap-0.5 text-primary px-2 py-1">
       <div class="relative">
         <svg class="w-5 h-5" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-        <span id="mobileCartBadge" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 text-[10px] font-extrabold rounded-full badge-promo flex items-center justify-center">0</span>
+        <span id="mobileCartBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 text-[10px] font-extrabold rounded-full badge-promo flex items-center justify-center">0</span>
       </div>
       <span id="uiBNavCart" class="text-[10px] font-bold" style="color:var(--accent)"></span>
     </button>
   </nav>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-main bg-card py-6 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-secondary">
-      <div>© 2026 <strong class="text-primary">Armchin</strong> · Automated China → Armenia Marketplace</div>
-      <div>100 Products · 1688 / Taobao / Poizon / Pinduoduo Sync · 15% / 10% Profit Engine</div>
+  <!-- ==================== PRODUCTION LOCALIZED FOOTER ==================== -->
+  <footer class="border-t border-main bg-card py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-lg text-primary">ArmChin</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md badge-accent">China → Armenia</span>
+          </div>
+          <p id="uiFooterAbout" class="text-xs text-secondary leading-relaxed max-w-md"></p>
+        </div>
+
+        <div class="md:col-span-7">
+          <h3 id="uiFooterContactsTitle" class="text-xs font-extrabold uppercase tracking-wider text-secondary mb-3"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <a id="footerWaLink" href="https://wa.me/37496170410" target="_blank" rel="noopener noreferrer"
+              class="flex items-center gap-2.5 p-3 rounded-2xl bg-subtle border border-main hover:border-emerald-500 transition">
+              <span class="w-8 h-8 rounded-xl btn-whatsapp flex items-center justify-center shrink-0 font-bold">WA</span>
+              <div class="min-w-0">
+                <div id="uiFooterWaLbl" class="text-[11px] text-secondary truncate"></div>
+                <div id="uiFooterWaVal" class="font-extrabold text-primary truncate">+374 96 170 410</div>
+              </div>
+            </a>
+
+            <a id="footerTgLink" href="https://t.me/+D9vvdtmQziY1M2Ji" target="_blank" rel="noopener noreferrer"
+              class="flex items-center gap-2.5 p-3 rounded-2xl bg-subtle border border-main hover:border-sky-500 transition">
+              <span class="w-8 h-8 rounded-xl btn-telegram flex items-center justify-center shrink-0 font-bold">TG</span>
+              <div class="min-w-0">
+                <div id="uiFooterTgLbl" class="text-[11px] text-secondary truncate"></div>
+                <div class="font-extrabold text-primary truncate">t.me/+D9vvdtmQziY1M2Ji</div>
+              </div>
+            </a>
+
+            <a id="footerTelLink" href="tel:+37493170410"
+              class="flex items-center gap-2.5 p-3 rounded-2xl bg-subtle border border-main hover:border-teal-500 transition">
+              <span class="w-8 h-8 rounded-xl btn-accent flex items-center justify-center shrink-0 text-sm">📞</span>
+              <div class="min-w-0">
+                <div id="uiFooterTelLbl" class="text-[11px] text-secondary truncate"></div>
+                <div id="uiFooterTelVal" class="font-extrabold text-primary truncate">+374 93 170 410</div>
+              </div>
+            </a>
+
+            <a id="footerMailLink" href="mailto:armchin.store888@yahoo.com"
+              class="flex items-center gap-2.5 p-3 rounded-2xl bg-subtle border border-main hover:border-teal-500 transition">
+              <span class="w-8 h-8 rounded-xl bg-card border border-main flex items-center justify-center shrink-0 text-sm">✉️</span>
+              <div class="min-w-0">
+                <div id="uiFooterMailLbl" class="text-[11px] text-secondary truncate"></div>
+                <div id="uiFooterMailVal" class="font-extrabold text-primary truncate">armchin.store888@yahoo.com</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-soft flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-secondary">
+        <div>© 2026 <strong class="text-primary">ArmChin</strong> · Automated China → Armenia Marketplace</div>
+        <div>100 Verified Products · 1688 / Taobao / Poizon / Pinduoduo Sync · 15% / 10% Profit Engine</div>
+      </div>
     </div>
   </footer>
 
@@ -726,7 +930,18 @@
   (() => {
     'use strict';
 
-    const STORAGE_KEY = 'armchin_v6_state';
+    const STORAGE_KEY = 'armchin_v7_state';
+    const LEGACY_STORAGE_KEY = 'armchin_v6_state';
+
+    const OFFICIAL_CONTACTS = {
+      telegramChannel: 'https://t.me/+D9vvdtmQziY1M2Ji',
+      whatsappRaw: '+37496170410',
+      whatsappDisplay: '+374 96 170 410',
+      whatsappUrl: 'https://wa.me/37496170410',
+      phoneRaw: '+37493170410',
+      phoneDisplay: '+374 93 170 410',
+      email: 'armchin.store888@yahoo.com'
+    };
 
     // ==================== SECURITY HELPERS ====================
     function escapeHTML(str) {
@@ -748,9 +963,73 @@
       return '';
     }
 
+    function sanitizePhoneDigits(raw, fallbackDigits = '37496170410') {
+      const digits = String(raw || '').replace(/[^\d]/g, '');
+      return digits.length >= 7 ? digits : fallbackDigits;
+    }
+
+    function formatArmenianPhone(raw, fallbackDisplay) {
+      const d = String(raw || '').replace(/[^\d]/g, '');
+      if (d.length === 11 && d.startsWith('374')) {
+        return `+374 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 11)}`;
+      }
+      return fallbackDisplay;
+    }
+
+    function safeTelHref(raw) {
+      const d = sanitizePhoneDigits(raw, '37493170410');
+      return 'tel:+' + d;
+    }
+
+    function safeMailtoHref(raw) {
+      const clean = String(raw || '').trim();
+      if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(clean)) {
+        return 'mailto:' + clean;
+      }
+      return 'mailto:' + OFFICIAL_CONTACTS.email;
+    }
+
+    function buildWhatsAppUrl(customText = '') {
+      const digits = sanitizePhoneDigits(state?.settings?.whatsappNumber || OFFICIAL_CONTACTS.whatsappRaw, '37496170410');
+      const base = `https://wa.me/${digits}`;
+      return customText ? `${base}?text=${encodeURIComponent(customText)}` : base;
+    }
+
+    function getTelegramChannelUrl() {
+      return safeUrl(state?.settings?.telegramChannelUrl) || OFFICIAL_CONTACTS.telegramChannel;
+    }
+
     function isChineseStoreImageUrl(url) {
       if (!url) return false;
-      return /(alicdn\.com|1688\.com|taobao\.com|tmall\.com|poizon\.com|dewu\.com|yangkeduo\.com|pddpic\.com|kwcdn\.com)/i.test(url);
+      return /(alicdn\.com|tbcdn\.cn|taobaocdn\.com|1688\.com|taobao\.com|tmall\.com|poizon\.com|dewu\.com|duapp\.com|shihuo\.cn|yangkeduo\.com|pinduoduo\.com|pddpic\.com|kwcdn\.com)/i.test(url);
+    }
+
+    function detectPlatformFromUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return null;
+      const lower = rawUrl.trim().toLowerCase();
+      if (/(1688\.com|alicdn\.com\/img\/ibank)/i.test(lower)) return '1688';
+      if (/(taobao\.com|tmall\.com|tb\.cn)/i.test(lower)) return 'Taobao';
+      if (/(dewu\.com|poizon\.com|duapp\.com|shihuo\.cn)/i.test(lower)) return 'Poizon';
+      if (/(yangkeduo\.com|pinduoduo\.com|pddpic\.com|pdd\.com)/i.test(lower)) return 'Pinduoduo';
+      return null;
+    }
+
+    function buildRetryImageUrl(originalUrl) {
+      const valid = safeUrl(originalUrl);
+      if (!valid) return '';
+      try {
+        const u = new URL(valid);
+        if (u.hostname.includes('unsplash.com')) {
+          u.searchParams.set('w', '540');
+          u.searchParams.set('q', '75');
+          u.searchParams.set('retry', '1');
+        } else {
+          u.searchParams.set('armchin_retry', '1');
+        }
+        return u.href;
+      } catch (_) {
+        return '';
+      }
     }
 
     function makeFallbackSvg(label, cat) {
@@ -759,7 +1038,7 @@
         watches_acc: '⌚', photo_gadgets: '📷', home_beauty: '✨'
       };
       const icon = icons[cat] || '📦';
-      const safeLabel = String(label || 'Armchin').slice(0, 26).replace(/[<>&"']/g, '');
+      const safeLabel = String(label || 'ArmChin').slice(0, 26).replace(/[<>&"']/g, '');
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">` +
         `<rect width="600" height="450" fill="#1E293B"/>` +
@@ -769,7 +1048,7 @@
       );
     }
 
-    // ==================== EXACT 33-URL VERIFIED PHOTO WHITELIST ====================
+    // ==================== EXACT 33-URL AUDITED & VERIFIED PHOTO WHITELIST ====================
     const VERIFIED_IMG = {
       headphones_over_yellow: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
       headphones_studio: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80',
@@ -778,7 +1057,7 @@
       watch_minimal_white: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
       smartwatch_black: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80',
       watch_classic: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80',
-      keyboard_mech: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80',
+      keyboard_mech: 'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80',
       mouse_wireless: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80',
       sunglasses_classic: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80',
       sunglasses_fashion: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80',
@@ -787,15 +1066,15 @@
       sneakers_casual: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
       camera_instant: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80',
       camera_digital: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80',
-      camera_lens: 'https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=600&q=80',
+      camera_lens: 'https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=600&q=80',
       speaker_bt: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80',
       phone_front: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80',
-      phone_case_back: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=80',
+      phone_case_back: 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=600&q=80',
       gamepad_wireless: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&q=80',
       bottle_thermo: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80',
       mug_ceramic: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80',
       lamp_desk: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80',
-      skincare_serum: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
+      skincare_serum: 'https://images.unsplash.com/photo-1741896135490-4062a3b21abf?auto=format&fit=crop&w=600&q=80',
       perfume_bottle: 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=600&q=80',
       wallet_leather: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80',
       cap_baseball: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80',
@@ -805,13 +1084,13 @@
       candle_aroma: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80',
       notebook_planner: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80'
     };
-    const VERIFIED_URL_SET = new Set(Object.values(VERIFIED_IMG));
 
-    // ==================== TRILINGUAL I18N ====================
+    // ==================== TRILINGUAL I18N (RU / HY / EN) ====================
     const I18N = {
       ru: {
         topCity: 'Армения · Ереван, Гавар, Гюмри, Ванадзор',
         topPromise: 'Прямой выкуп с 1688, Taobao, Poizon и Pinduoduo · Фото-проверка на складе в Гуанчжоу',
+        topTg: 'Telegram-канал',
         brandSub: 'Китай → Армения',
         navCatalog: 'Каталог',
         navBuyout: 'Выкуп по ссылке',
@@ -825,10 +1104,11 @@
         heroDesc: 'Чехлы, аудио, механика, смарт-часы, камеры и товары для дома. Прозрачный расчёт доставки в Армению, проверка каждого заказа в Гуанчжоу и живой трекинг.',
         heroCta1: 'Перейти в каталог',
         heroCta2: 'Заказать по своей ссылке',
+        heroCtaTg: '📢 Telegram-канал',
         side1Title: 'Выкуп по вашей ссылке за 2 минуты',
-        side1Sub: 'Вставьте любую ссылку с 1688, Taobao, Poizon или Pinduoduo — система сразу посчитает цену в ֏/₽/$.',
+        side1Sub: 'Вставьте любую ссылку с 1688, Taobao, Poizon или Pinduoduo — площадка определится автоматически.',
         side2Title: 'Фото-отчёт со склада в Гуанчжоу',
-        side2Sub: 'Проверяем брак, цвет и комплектацию до отправки карго. Гарантия возврата при браке.',
+        side2Sub: 'Проверяем брак, цвет и комплектацию до отправки карго. Быстрая связь в WhatsApp и Telegram.',
         metrics: [
           { v: '100 хитов', l: '70 до 15 000 ֏ · 30 премиум' },
           { v: '4 площадки', l: '1688 · Taobao · Poizon · PDD' },
@@ -837,11 +1117,13 @@
         ],
         catTitle: 'Популярные товары из Китая',
         catSub: 'Цена уже включает выкуп на китайской площадке и доставку карго до Армении',
-        searchPh: 'Искать чехлы, наушники, клавиатуры, часы на Armchin...',
+        searchPh: 'Искать чехлы, наушники, клавиатуры, часы на ArmChin...',
         sortPopular: 'По популярности',
         sortPriceAsc: 'Сначала дешёвые',
         sortPriceDesc: 'Сначала дорогие',
         sortRating: 'По рейтингу',
+        allStores: 'Все площадки',
+        resetFilters: '✕ Сбросить фильтры',
         cats: {
           all: 'Все товары',
           phone: 'Чехлы и iPad',
@@ -859,13 +1141,16 @@
         },
         btnView: 'Подробнее',
         btnCart: 'В корзину',
+        btnQuickWa: 'Заказ в WhatsApp',
+        btnCartWa: 'Оформить корзину через WhatsApp',
+        unitPcs: 'шт.',
         sold: 'заказов',
         deliveryShort: '7–14 дн.',
         sourceStoreLbl: 'Магазин-источник',
         openOnStore: 'Открыть товар на',
         photoOriginStore: 'Фото с площадки',
         photoOriginStudio: 'Студийное превью',
-        photoNoteStudio: 'Превью-фото для витрины. В админ-панели можно в 1 клик привязать прямую CDN-ссылку с 1688/Taobao (поддерживается no-referrer).',
+        photoNoteStudio: 'Проверенное студийное фото. В админ-панели можно в 1 клик привязать прямую CDN-ссылку с 1688/Taobao (поддерживается no-referrer).',
         photoNoteStore: 'Прямое фото загружено напрямую с китайской площадки поставщика.',
         loadMore: 'Показать ещё',
         showAll: 'Показать все',
@@ -877,47 +1162,60 @@
         inStock: 'В наличии у поставщика',
         calcTag: 'Индивидуальный автовыкуп',
         calcTitle: 'Калькулятор выкупа по ссылке',
-        calcSub: 'Вставьте ссылку с 1688, Taobao, Poizon или Pinduoduo — расчёт с маржой 15% (<15 000 ֏) или 10% (15 000+ ֏).',
+        calcSub: 'Вставьте ссылку с 1688, Taobao, Poizon или Pinduoduo — площадка определится автоматически, расчёт с маржой 15% (<15 000 ֏) или 10% (15 000+ ֏).',
+        calcAutoDetected: 'Автоопределено:',
         calcLblUrl: 'Ссылка на товар (https://...)',
         calcLblName: 'Название / цвет / размер',
         calcLblCny: 'Цена в Китае (¥ CNY)',
         calcLblQty: 'Кол-во',
         calcLblWeight: 'Вес (кг)',
-        calcLblContact: 'Телефон или Telegram',
+        calcLblContact: 'Телефон, WhatsApp или Telegram',
         calcSummaryTitle: 'Прозрачный расчёт',
         calcRowGoods: 'Товар в Китае',
         calcRowCargo: 'Доставка карго',
         calcRowService: 'Выкуп и фото-проверка',
         calcTotalLbl: 'ИТОГО К ОПЛАТЕ',
         calcNote: 'Заявка сразу попадёт в очередь заказов и получит трек-номер.',
-        calcSubmitBtn: 'Оформить автовыкуп',
+        calcSubmitBtn: 'Оформить автовыкуп на сайте',
+        calcWaDirectBtn: 'Отправить расчёт менеджеру в WhatsApp',
         trackTitle: 'Трекинг заказов',
         trackSub: 'Введите трек-номер для просмотра статуса доставки',
         trackBtn: 'Найти',
         trackDemos: 'Примеры треков:',
-        trackNotFound: 'Заказ не найден. Проверьте номер.',
+        trackNotFound: 'Заказ не найден. Проверьте номер или напишите нам в WhatsApp.',
         steps: ['Новый', 'Выкуплен в Китае', 'На складе Гуанчжоу', 'В пути в Ереван', 'Доставлен'],
         cartEmpty: 'Корзина пуста',
         cartEmptySub: 'Добавьте товары из каталога или оформите выкуп по ссылке.',
         cartTotal: 'Итого',
         chkTitle: 'Оформление заказа',
         chkName: 'Ваше имя',
-        chkPhone: 'Телефон / Telegram',
+        chkPhone: 'Телефон / WhatsApp / Telegram',
         chkAddr: 'Город и адрес доставки',
         chkSubmit: 'Подтвердить заказ',
         orderOk: 'Заказ успешно оформлен!',
         orderTrack: 'Ваш трек-номер:',
+        orderWriteWa: 'Написать менеджеру в WhatsApp',
+        orderOpenTg: 'Перейти в Telegram-канал ArmChin',
+        orderCallLbl: 'Позвонить:',
         trackNow: 'Отследить заказ →',
-        admTitle: 'Админ-панель Armchin',
-        admSub: 'Заказы, аудит прибыли 15%/10%, привязка фото с 1688/Taobao и интеграции.',
+        footerAbout: 'Автоматизированный маркетплейс и сервис прямого выкупа товаров с 1688, Taobao, Poizon и Pinduoduo с доставкой карго в Армению и проверкой на складе в Гуанчжоу.',
+        footerContactsTitle: 'Официальные контакты ArmChin',
+        footerWaLbl: 'WhatsApp (заказы и поддержка)',
+        footerTgLbl: 'Официальный Telegram-канал',
+        footerTelLbl: 'Телефон для звонков',
+        footerMailLbl: 'Электронная почта',
+        fabWa: 'WhatsApp',
+        fabTg: 'Канал TG',
+        admTitle: 'Админ-панель ArmChin',
+        admSub: 'Заказы, аудит прибыли 15%/10%, runtime-проверка фото 1688/Taobao и интеграции.',
         admBack: '← На витрину',
         admTabs: { orders: '📦 Заказы', pricing: '💰 Прибыль 15%/10%', catalog: '🛍️ Каталог & Фото 1688', integrations: '🔌 Интеграции' },
         admOrdersHeading: 'Очередь заказов и бланки для байера',
         admPriceHeading: 'Курсы валют и ступенчатая маржа',
         savePricing: 'Сохранить и пересчитать 100 товаров',
         auditHeading: 'Live-аудит прибыли по каталогу',
-        admCatListTitle: 'Каталог 100 товаров (поиск на площадке и привязка фото)',
-        admSecTitle: 'Интеграции (Telegram, Google Sheets, WhatsApp)',
+        admCatListTitle: 'Каталог 100 товаров (Runtime-проверка и CDN фото)',
+        admSecTitle: 'Контакты ArmChin и интеграции (Telegram, Sheets, WhatsApp)',
         kpiOrders: 'Заказов',
         kpiRev: 'Оборот',
         kpiProfit: 'Чистая прибыль',
@@ -928,11 +1226,16 @@
         toastFavRem: 'Удалено из избранного',
         toastCopied: 'Скопировано в буфер!',
         toastSaved: 'Сохранено!',
-        toastOrder: 'Заказ создан! Трек: '
+        toastOrder: 'Заказ создан! Трек: ',
+        waHelloProduct: 'Здравствуйте, ArmChin! Хочу заказать товар:',
+        waHelloCart: 'Здравствуйте, ArmChin! Хочу оформить заказ из корзины:',
+        waHelloOrder: 'Здравствуйте, ArmChin! Мой оформленный заказ:',
+        waHelloCalc: 'Здравствуйте, ArmChin! Хочу заказать выкуп по ссылке:'
       },
       hy: {
         topCity: 'Հայաստան · Երևան, Գավառ, Գյումրի, Վանաձոր',
         topPromise: 'Ուղիղ գնում 1688, Taobao, Poizon և Pinduoduo-ից · Ստուգում Գուանչժոուի պահեստում',
+        topTg: 'Telegram ալիք',
         brandSub: 'Չինաստան → Հայաստան',
         navCatalog: 'Կատալոգ',
         navBuyout: 'Գնում հղումով',
@@ -946,10 +1249,11 @@
         heroDesc: 'Պատյաններ, ականջակալներ, ստեղնաշարեր, ժամացույցներ, տեսախցիկներ և տնային ապրանքներ։ Թափանցիկ գին, ստուգում Գուանչժոուում և արագ առաքում։',
         heroCta1: 'Դիտել կատալոգը',
         heroCta2: 'Պատվիրել հղումով',
+        heroCtaTg: '📢 Telegram ալիք',
         side1Title: 'Գնում ձեր հղումով 2 րոպեում',
-        side1Sub: 'Տեղադրեք հղումը 1688, Taobao, Poizon կամ Pinduoduo-ից՝ ակնթարթային հաշվարկով։',
+        side1Sub: 'Տեղադրեք հղումը 1688, Taobao, Poizon կամ Pinduoduo-ից՝ հարթակը կորոշվի ավտոմատ։',
         side2Title: 'Ֆոտո-հաշվետվություն Գուանչժոուից',
-        side2Sub: 'Ստուգում ենք գույնը, որակը և ամբողջականությունը մինչև առաքումը։',
+        side2Sub: 'Ստուգում ենք գույնը, որակը և ամբողջականությունը մինչև առաքումը։ Արագ կապ WhatsApp-ով և Telegram-ով։',
         metrics: [
           { v: '100 ապրանք', l: '70 մինչև 15 000 ֏ · 30 պրեմիում' },
           { v: '4 հարթակ', l: '1688 · Taobao · Poizon · PDD' },
@@ -958,11 +1262,13 @@
         ],
         catTitle: 'Չինաստանի լավագույն ապրանքները',
         catSub: 'Գինը ներառում է գնումը չինական խանութից և կարգո առաքումը Հայաստան',
-        searchPh: 'Որոնել պատյաններ, ականջակալներ, ժամացույցներ Armchin-ում...',
+        searchPh: 'Որոնել պատյաններ, ականջակալներ, ժամացույցներ ArmChin-ում...',
         sortPopular: 'Հայտնի',
         sortPriceAsc: 'Նախ էժանները',
         sortPriceDesc: 'Նախ թանկերը',
         sortRating: 'Բարձր վարկանիշ',
+        allStores: 'Բոլոր հարթակները',
+        resetFilters: '✕ Մաքրել ֆիլտրերը',
         cats: {
           all: 'Բոլորը',
           phone: 'Պատյաններ և iPad',
@@ -980,13 +1286,16 @@
         },
         btnView: 'Դիտել',
         btnCart: 'Զամբյուղ',
+        btnQuickWa: 'Պատվեր WhatsApp-ով',
+        btnCartWa: 'Պատվիրել զամբյուղը WhatsApp-ով',
+        unitPcs: 'հատ',
         sold: 'պատվեր',
         deliveryShort: '7–14 օր',
         sourceStoreLbl: 'Մատակարար խանութ',
         openOnStore: 'Բացել ապրանքը՝',
         photoOriginStore: 'Նկարը հարթակից',
         photoOriginStudio: 'Ստուդիական նախադիտում',
-        photoNoteStudio: 'Նախադիտման նկար։ Ադմինում կարող եք 1 սեղմումով կցել ուղիղ նկար 1688/Taobao-ից (no-referrer աջակցությամբ)։',
+        photoNoteStudio: 'Ստուգված ստուդիական նկար։ Ադմինում կարող եք 1 սեղմումով կցել ուղիղ CDN նկար 1688/Taobao-ից (no-referrer աջակցությամբ)։',
         photoNoteStore: 'Ուղիղ նկարը բեռնված է չինական հարթակից։',
         loadMore: 'Ցույց տալ ավելին',
         showAll: 'Ցույց տալ բոլորը',
@@ -998,47 +1307,60 @@
         inStock: 'Առկա է մատակարարի մոտ',
         calcTag: 'Անհատական ավտոգնում',
         calcTitle: 'Հղումով գնման հաշվիչ',
-        calcSub: 'Տեղադրեք հղումը 1688, Taobao, Poizon կամ Pinduoduo-ից՝ 15% (<15 000 ֏) կամ 10% (15 000+ ֏) մարժայով։',
+        calcSub: 'Տեղադրեք հղումը 1688, Taobao, Poizon կամ Pinduoduo-ից՝ հարթակը կորոշվի ավտոմատ, 15% (<15 000 ֏) կամ 10% (15 000+ ֏) մարժայով։',
+        calcAutoDetected: 'Ավտոմատ որոշված՝',
         calcLblUrl: 'Ապրանքի հղումը (https://...)',
         calcLblName: 'Անվանում / գույն / չափս',
         calcLblCny: 'Գինը Չինաստանում (¥ CNY)',
         calcLblQty: 'Քանակ',
         calcLblWeight: 'Քաշ (կգ)',
-        calcLblContact: 'Հեռախոս կամ Telegram',
+        calcLblContact: 'Հեռախոս, WhatsApp կամ Telegram',
         calcSummaryTitle: 'Թափանցիկ հաշվարկ',
         calcRowGoods: 'Ապրանքի արժեքը',
         calcRowCargo: 'Կարգո առաքում',
         calcRowService: 'Գնում և ստուգում',
         calcTotalLbl: 'ԸՆԴԱՄԵՆԸ',
         calcNote: 'Հայտը անմիջապես կգրանցվի և կստանա թրեք-կոդ։',
-        calcSubmitBtn: 'Ձևակերպել պատվերը',
+        calcSubmitBtn: 'Ձևակերպել պատվերը կայքում',
+        calcWaDirectBtn: 'Ուղարկել հաշվարկը WhatsApp-ով',
         trackTitle: 'Պատվերների հետևում',
         trackSub: 'Մուտքագրեք թրեք-կոդը՝ առաքման փուլը տեսնելու համար',
         trackBtn: 'Գտնել',
         trackDemos: 'Փորձնական թրեքեր՝',
-        trackNotFound: 'Պատվերը չի գտնվել։ Ստուգեք կոդը։',
+        trackNotFound: 'Պատվերը չի գտնվել։ Ստուգեք կոդը կամ գրեք մեզ WhatsApp-ով։',
         steps: ['Նոր', 'Գնված է Չինաստանում', 'Գուանչժոուի պահեստում', 'Ճանապարհին դեպի Երևան', 'Առաքված է'],
         cartEmpty: 'Զամբյուղը դատարկ է',
         cartEmptySub: 'Ընտրեք ապրանքներ կատալոգից կամ պատվիրեք հղումով։',
         cartTotal: 'Ընդամենը',
         chkTitle: 'Պատվերի ձևակերպում',
         chkName: 'Ձեր անունը',
-        chkPhone: 'Հեռախոս / Telegram',
+        chkPhone: 'Հեռախոս / WhatsApp / Telegram',
         chkAddr: 'Քաղաք և հասցե',
         chkSubmit: 'Հաստատել պատվերը',
         orderOk: 'Պատվերը հաջողությամբ գրանցվեց։',
         orderTrack: 'Ձեր թրեք-կոդը՝',
+        orderWriteWa: 'Գրել մենեջերին WhatsApp-ով',
+        orderOpenTg: 'Անցնել ArmChin Telegram ալիք',
+        orderCallLbl: 'Զանգահարել՝',
         trackNow: 'Հետևել պատվերին →',
-        admTitle: 'Armchin Ադմին-վահանակ',
-        admSub: 'Պատվերներ, 15%/10% շահույթի աուդիտ, 1688/Taobao նկարների կցում և ինտեգրացիաներ։',
+        footerAbout: 'Չինաստանի 1688, Taobao, Poizon և Pinduoduo հարթակներից ուղիղ գնումների և դեպի Հայաստան կարգո առաքման ավտոմատացված հարթակ՝ Գուանչժոուում որակի ստուգմամբ։',
+        footerContactsTitle: 'ArmChin պաշտոնական կոնտակտներ',
+        footerWaLbl: 'WhatsApp (պատվերներ և աջակցություն)',
+        footerTgLbl: 'Պաշտոնական Telegram ալիք',
+        footerTelLbl: 'Հեռախոս զանգերի համար',
+        footerMailLbl: 'Էլեկտրոնային փոստ',
+        fabWa: 'WhatsApp',
+        fabTg: 'TG ալիք',
+        admTitle: 'ArmChin Ադմին-վահանակ',
+        admSub: 'Պատվերներ, 15%/10% շահույթի աուդիտ, 1688/Taobao նկարների ստուգում և ինտեգրացիաներ։',
         admBack: '← Դեպի խանութ',
         admTabs: { orders: '📦 Պատվերներ', pricing: '💰 Շահույթ 15%/10%', catalog: '🛍️ Կատալոգ & 1688 Նկար', integrations: '🔌 Ինտեգրացիաներ' },
         admOrdersHeading: 'Պատվերների հերթ և բայերի ձևաթղթեր',
         admPriceHeading: 'Փոխարժեքներ և մարժայի կարգավորումներ',
         savePricing: 'Պահպանել և վերահաշվարկել',
         auditHeading: 'Շահույթի Live-աուդիտ',
-        admCatListTitle: '100 ապրանքների կառավարում և 1688/Taobao նկարներ',
-        admSecTitle: 'Ինտեգրացիաներ (Telegram, Google Sheets, WhatsApp)',
+        admCatListTitle: '100 ապրանքների կառավարում և նկարների ստուգում',
+        admSecTitle: 'ArmChin կոնտակտներ և ինտեգրացիաներ',
         kpiOrders: 'Պատվերներ',
         kpiRev: 'Շրջանառություն',
         kpiProfit: 'Զուտ շահույթ',
@@ -1049,11 +1371,16 @@
         toastFavRem: 'Հեռացվեց ընտրվածներից',
         toastCopied: 'Պատճենված է',
         toastSaved: 'Պահպանված է',
-        toastOrder: 'Պատվերը գրանցված է։ Թրեք՝ '
+        toastOrder: 'Պատվերը գրանցված է։ Թրեք՝ ',
+        waHelloProduct: 'Բարև ձեզ, ArmChin! Ցանկանում եմ պատվիրել՝',
+        waHelloCart: 'Բարև ձեզ, ArmChin! Ցանկանում եմ ձևակերպել զամբյուղի պատվերը՝',
+        waHelloOrder: 'Բարև ձեզ, ArmChin! Իմ գրանցված պատվերը՝',
+        waHelloCalc: 'Բարև ձեզ, ArmChin! Ցանկանում եմ պատվիրել հղումով՝'
       },
       en: {
         topCity: 'Armenia · Yerevan, Gavar, Gyumri, Vanadzor',
         topPromise: 'Direct sourcing from 1688, Taobao, Poizon & Pinduoduo · Guangzhou QC warehouse',
+        topTg: 'Telegram Channel',
         brandSub: 'China → Armenia',
         navCatalog: 'Catalog',
         navBuyout: 'Buy by Link',
@@ -1067,10 +1394,11 @@
         heroDesc: 'Cases, TWS audio, mechanical keyboards, smartwatches, cameras & home essentials. Transparent cargo shipping to Armenia, Guangzhou photo QC & live tracking.',
         heroCta1: 'Shop Catalog',
         heroCta2: 'Order by Custom Link',
+        heroCtaTg: '📢 Telegram Channel',
         side1Title: 'Custom Link Buyout in 2 Mins',
-        side1Sub: 'Paste any 1688, Taobao, Poizon or Pinduoduo URL for instant transparent pricing.',
+        side1Sub: 'Paste any 1688, Taobao, Poizon or Pinduoduo URL — platform auto-detects instantly.',
         side2Title: 'Guangzhou Warehouse Photo QC',
-        side2Sub: 'Every item is inspected for defects, color & specs before dispatch to Armenia.',
+        side2Sub: 'Every item is inspected for defects, color & specs before dispatch. Fast support via WhatsApp & Telegram.',
         metrics: [
           { v: '100 Hits', l: '70 under 15,000 ֏ · 30 premium' },
           { v: '4 Platforms', l: '1688 · Taobao · Poizon · PDD' },
@@ -1079,11 +1407,13 @@
         ],
         catTitle: 'Trending Direct from China',
         catSub: 'All prices include China platform buyout and cargo delivery to Armenia',
-        searchPh: 'Search cases, earbuds, keyboards, watches on Armchin...',
+        searchPh: 'Search cases, earbuds, keyboards, watches on ArmChin...',
         sortPopular: 'Most Popular',
         sortPriceAsc: 'Price: Low to High',
         sortPriceDesc: 'Price: High to Low',
         sortRating: 'Top Rated',
+        allStores: 'All Platforms',
+        resetFilters: '✕ Reset filters',
         cats: {
           all: 'All Items',
           phone: 'Cases & iPad',
@@ -1101,13 +1431,16 @@
         },
         btnView: 'Details',
         btnCart: 'Add to Cart',
+        btnQuickWa: 'Order via WhatsApp',
+        btnCartWa: 'Quick Order Cart via WhatsApp',
+        unitPcs: 'pcs',
         sold: 'sold',
         deliveryShort: '7–14 d.',
         sourceStoreLbl: 'Source Store',
         openOnStore: 'Verify item on',
         photoOriginStore: 'Store CDN Photo',
         photoOriginStudio: 'Studio Preview',
-        photoNoteStudio: 'Verified studio preview. In Admin Panel you can paste the exact 1688/Taobao CDN photo URL in 1 click (no-referrer enabled).',
+        photoNoteStudio: 'Verified studio photo. In Admin Panel you can paste the exact 1688/Taobao CDN photo URL in 1 click (no-referrer enabled).',
         photoNoteStore: 'Live product photo loaded directly from the Chinese supplier store.',
         loadMore: 'Load More',
         showAll: 'Show All',
@@ -1119,13 +1452,14 @@
         inStock: 'In Stock at Supplier',
         calcTag: 'Custom Auto-Sourcing',
         calcTitle: 'Buy by Link Calculator',
-        calcSub: 'Paste any 1688, Taobao, Poizon or Pinduoduo link — strict 15% (<15,000 AMD) or 10% (15,000+ AMD) margin.',
+        calcSub: 'Paste any 1688, Taobao, Poizon or Pinduoduo link — platform auto-detects with strict 15% (<15,000 AMD) or 10% (15,000+ AMD) margin.',
+        calcAutoDetected: 'Auto-detected:',
         calcLblUrl: 'Product URL (https://...)',
         calcLblName: 'Item Name / Color / Size',
         calcLblCny: 'China Price (¥ CNY)',
         calcLblQty: 'Qty',
         calcLblWeight: 'Weight (kg)',
-        calcLblContact: 'Phone or Telegram',
+        calcLblContact: 'Phone, WhatsApp or Telegram',
         calcSummaryTitle: 'Transparent Breakdown',
         calcRowGoods: 'China Item Cost',
         calcRowCargo: 'Cargo Shipping',
@@ -1133,33 +1467,45 @@
         calcTotalLbl: 'TOTAL TO PAY',
         calcNote: 'Submitted directly to the order queue with a live tracking ID.',
         calcSubmitBtn: 'Submit Automated Order',
+        calcWaDirectBtn: 'Send Quote to Manager via WhatsApp',
         trackTitle: 'Live Order Tracker',
         trackSub: 'Enter your tracking ID to view real-time delivery status',
         trackBtn: 'Track',
         trackDemos: 'Sample Tracks:',
-        trackNotFound: 'Order not found. Please check the tracking ID.',
+        trackNotFound: 'Order not found. Check your tracking ID or message us on WhatsApp.',
         steps: ['New', 'Bought in China', 'Guangzhou Warehouse', 'In Transit to Yerevan', 'Delivered'],
         cartEmpty: 'Your cart is empty',
         cartEmptySub: 'Add items from the catalog or submit a custom link order.',
         cartTotal: 'Total',
         chkTitle: 'Checkout',
         chkName: 'Your Name',
-        chkPhone: 'Phone / Telegram',
+        chkPhone: 'Phone / WhatsApp / Telegram',
         chkAddr: 'City & Delivery Address',
         chkSubmit: 'Confirm Order',
         orderOk: 'Order Confirmed!',
         orderTrack: 'Your tracking ID:',
+        orderWriteWa: 'Message Manager on WhatsApp',
+        orderOpenTg: 'Join ArmChin Telegram Channel',
+        orderCallLbl: 'Call us:',
         trackNow: 'Track Order →',
-        admTitle: 'Armchin Admin Panel',
-        admSub: 'Orders, 15%/10% profit audit, 1688/Taobao photo sync & integrations.',
+        footerAbout: 'Automated cross-border marketplace for direct factory sourcing from 1688, Taobao, Poizon & Pinduoduo to Armenia with Guangzhou photo quality inspection.',
+        footerContactsTitle: 'Official ArmChin Contacts',
+        footerWaLbl: 'WhatsApp (Orders & Support)',
+        footerTgLbl: 'Official Telegram Channel',
+        footerTelLbl: 'Phone for Calls',
+        footerMailLbl: 'Support Email',
+        fabWa: 'WhatsApp',
+        fabTg: 'Telegram',
+        admTitle: 'ArmChin Admin Panel',
+        admSub: 'Orders, 15%/10% profit audit, runtime 1688/Taobao photo verification & integrations.',
         admBack: '← Storefront',
         admTabs: { orders: '📦 Orders', pricing: '💰 Profit 15%/10%', catalog: '🛍️ Catalog & 1688 Sync', integrations: '🔌 Integrations' },
         admOrdersHeading: 'Order Queue & Buyer Dispatch Sheets',
         admPriceHeading: 'FX Rates & Tiered Net Margin Rules',
         savePricing: 'Save & Recalculate 100 Items',
         auditHeading: 'Live Catalog Profit Audit',
-        admCatListTitle: 'Catalog Manager (Store Links & Live Photo Sync)',
-        admSecTitle: 'Integrations (Telegram, Google Sheets, WhatsApp)',
+        admCatListTitle: 'Catalog Manager (Runtime Photo Check & Store CDN Sync)',
+        admSecTitle: 'ArmChin Contacts & Integrations (Telegram, Sheets, WhatsApp)',
         kpiOrders: 'Orders',
         kpiRev: 'Revenue',
         kpiProfit: 'Net Profit',
@@ -1170,7 +1516,11 @@
         toastFavRem: 'Removed from favorites',
         toastCopied: 'Copied to clipboard!',
         toastSaved: 'Saved!',
-        toastOrder: 'Order created! Track: '
+        toastOrder: 'Order created! Track: ',
+        waHelloProduct: 'Hello ArmChin! I would like to order:',
+        waHelloCart: 'Hello ArmChin! I would like to place my cart order:',
+        waHelloOrder: 'Hello ArmChin! Regarding my confirmed order:',
+        waHelloCalc: 'Hello ArmChin! I would like to order this item by link:'
       }
     };
 
@@ -1294,7 +1644,6 @@
       ['home_beauty', 'perfume_bottle', 265, 0.32, 'Poizon', '100 мл EDP', 'Нишевый парфюм Woody Amber Eau de Parfum 100 мл', 'Նիշային օծանելիք Woody Amber EDP 100 մլ', 'Woody Amber Niche Eau de Parfum 100ml', 'Стойкий древесно-амбровый аромат с нотами бергамота, кедра и мускуса. Шлейф до 10 часов.', 'Կայուն փայտային-սաթե բույր՝ բերգամոտի և մայրու նոտաներով։ Կայունությունը՝ մինչև 10 ժամ։', 'Long-lasting woody amber EDP with bergamot, cedarwood & musk notes, 10h sillage.']
     ];
 
-    // Helper: Build real Chinese marketplace search/listing URL & supplier name per product
     const ZH_CATEGORY_KEYWORDS = {
       phone_case_back: '手机壳 磁吸 防摔',
       phone_front: '钢化膜 高清 防窥',
@@ -1380,7 +1729,10 @@
       tgBotToken: '',
       tgChatId: '',
       sheetsWebhook: '',
-      whatsappNumber: '+37493170410',
+      whatsappNumber: '+37496170410',
+      phoneCallNumber: '+37493170410',
+      telegramChannelUrl: 'https://t.me/+D9vvdtmQziY1M2Ji',
+      supportEmail: 'armchin.store888@yahoo.com',
       pinEnabled: false,
       adminPin: '1234'
     };
@@ -1391,7 +1743,7 @@
         createdAt: '2026-12-06 11:20',
         statusIdx: 3,
         customer: { name: 'Арам Саргсян', phone: '+374 91 552211', address: 'Ереван, ул. Абовяна 12' },
-        items: [{ id: 48, title: 'Механическая клавиатура 75% Tri-Mode Gasket', qty: 1, buyCNY: 355, weightKg: 0.95, platform: 'Taobao', finalAmd: 25100, baseCostAmd: 22565, profitAmd: 2535 }],
+        items: [{ id: 49, title: 'Механическая клавиатура 75% Tri-Mode Gasket', qty: 1, buyCNY: 355, weightKg: 0.95, platform: 'Taobao', finalAmd: 25100, baseCostAmd: 22565, profitAmd: 2535 }],
         totalAmd: 25100,
         profitAmd: 2535
       },
@@ -1409,19 +1761,57 @@
       }
     ];
 
-    // ==================== SAFE LOCALSTORAGE (v6 SCHEMA) ====================
+    // ==================== SAFE LOCALSTORAGE (v7 SCHEMA + SEAMLESS v6 MIGRATION) ====================
     function loadAppState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.version === 6 && Array.isArray(parsed.products) && parsed.products.length > 0) {
+        const rawV7 = localStorage.getItem(STORAGE_KEY);
+        if (rawV7) {
+          const parsed = JSON.parse(rawV7);
+          if (parsed && parsed.version === 7 && Array.isArray(parsed.products) && parsed.products.length > 0) {
             return parsed;
           }
         }
+        // Migrate user cart/favorites/orders from v6 while applying updated v7 contacts & audited photos
+        const rawV6 = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (rawV6) {
+          const old = JSON.parse(rawV6);
+          if (old && Array.isArray(old.products)) {
+            const migratedSettings = Object.assign({}, DEFAULT_SETTINGS, old.settings || {});
+            if (!old.settings || old.settings.whatsappNumber === '+37493170410' || !old.settings.whatsappNumber) {
+              migratedSettings.whatsappNumber = DEFAULT_SETTINGS.whatsappNumber;
+            }
+            migratedSettings.phoneCallNumber = DEFAULT_SETTINGS.phoneCallNumber;
+            migratedSettings.telegramChannelUrl = DEFAULT_SETTINGS.telegramChannelUrl;
+            migratedSettings.supportEmail = DEFAULT_SETTINGS.supportEmail;
+
+            const migratedProducts = DEFAULT_PRODUCTS.map(defP => {
+              const prev = old.products.find(x => x.id === defP.id);
+              if (prev && prev.photoVerifiedFromStore && safeUrl(prev.image)) {
+                return Object.assign({}, defP, {
+                  image: prev.image,
+                  sourceUrl: safeUrl(prev.sourceUrl) || defP.sourceUrl,
+                  photoVerifiedFromStore: true
+                });
+              }
+              return defP;
+            });
+
+            return {
+              version: 7,
+              theme: old.theme === 'dark' ? 'dark' : 'light',
+              locale: ['ru', 'hy', 'en'].includes(old.locale) ? old.locale : 'ru',
+              settings: migratedSettings,
+              products: migratedProducts,
+              orders: Array.isArray(old.orders) && old.orders.length ? old.orders : JSON.parse(JSON.stringify(DEFAULT_ORDERS)),
+              cart: Array.isArray(old.cart) ? old.cart : [],
+              favorites: Array.isArray(old.favorites) ? old.favorites : []
+            };
+          }
+        }
       } catch (_) {}
+
       return {
-        version: 6,
+        version: 7,
         theme: 'light',
         locale: 'ru',
         settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
@@ -1439,6 +1829,7 @@
       mode: 'storefront',
       adminUnlocked: false,
       adminTab: 'orders',
+      admBrokenOnly: false,
       category: 'all',
       platformFilter: 'all',
       tierFilter: 'all',
@@ -1446,10 +1837,15 @@
       sortBy: 'popular',
       visibleCount: 25,
       calcPlatform: '1688',
+      calcAutoDetectedPlat: null,
+      lastBuyoutOrder: null,
       modalProductId: null,
       modalQty: 1,
       editProductId: null,
       lastOrder: null,
+      // Runtime browser image load verification map: productId -> { status: 'ok'|'retried_ok'|'failed'|'pending', width, height }
+      imageRuntime: {},
+      probingPhotos: false,
       settings: Object.assign({}, DEFAULT_SETTINGS, persisted.settings),
       products: persisted.products,
       orders: persisted.orders,
@@ -1460,7 +1856,7 @@
     function saveAppState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          version: 6,
+          version: 7,
           theme: state.theme,
           locale: state.locale,
           settings: state.settings,
@@ -1472,7 +1868,157 @@
       } catch (_) {}
     }
 
+    // Persist immediately if upgraded from v6
+    saveAppState();
+
     const t = () => I18N[state.locale] || I18N.ru;
+
+    // ==================== RUNTIME IMAGE LOADER, AUTO-RETRY & BROWSER VERIFICATION ====================
+    function bindManagedImage(imgEl, product, fallbackLabel) {
+      if (!imgEl) return;
+      const pid = product ? product.id : null;
+      const cat = product ? product.category : 'phone';
+      const label = fallbackLabel || (product ? (product.title[state.locale] || product.title.ru) : 'ArmChin');
+      const originalSrc = product ? product.image : imgEl.getAttribute('src');
+
+      const markLoaded = () => {
+        imgEl.classList.add('is-loaded');
+        const parent = imgEl.parentElement;
+        if (parent) parent.classList.remove('img-skeleton');
+        if (pid && imgEl.dataset.fallbackApplied !== '1') {
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            const prevStatus = imgEl.dataset.retried === '1' ? 'retried_ok' : 'ok';
+            state.imageRuntime[pid] = {
+              status: prevStatus,
+              width: imgEl.naturalWidth,
+              height: imgEl.naturalHeight
+            };
+          }
+        }
+      };
+
+      const handleError = () => {
+        if (imgEl.dataset.fallbackApplied === '1') return;
+
+        // Step 1: Automatic retry with fallback parameter before SVG placeholder
+        if (imgEl.dataset.retried !== '1') {
+          imgEl.dataset.retried = '1';
+          const retryUrl = buildRetryImageUrl(originalSrc);
+          if (retryUrl && retryUrl !== imgEl.src) {
+            imgEl.src = retryUrl;
+            return;
+          }
+        }
+
+        // Step 2: Retry also failed -> record runtime failure for Admin highlight & apply crisp SVG fallback
+        imgEl.dataset.fallbackApplied = '1';
+        if (pid) {
+          state.imageRuntime[pid] = { status: 'failed', width: 0, height: 0 };
+          if (state.mode === 'admin' && state.adminTab === 'catalog') {
+            updateAdminCatalogRowStatus(pid);
+          }
+        }
+        imgEl.src = makeFallbackSvg(label, cat);
+        imgEl.classList.add('is-loaded');
+        const parent = imgEl.parentElement;
+        if (parent) parent.classList.remove('img-skeleton');
+      };
+
+      imgEl.addEventListener('load', markLoaded);
+      imgEl.addEventListener('error', handleError);
+
+      // Immediate runtime check if already complete in browser cache
+      if (imgEl.complete) {
+        if (imgEl.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          handleError();
+        }
+      }
+    }
+
+    function updateAdminCatalogRowStatus(pid) {
+      const row = document.querySelector(`[data-adm-prod-row="${pid}"]`);
+      const badge = document.querySelector(`[data-adm-photo-badge="${pid}"]`);
+      const info = state.imageRuntime[pid];
+      if (row) {
+        row.classList.toggle('row-photo-failed', Boolean(info && info.status === 'failed'));
+      }
+      if (badge && info) {
+        if (info.status === 'failed') {
+          badge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md badge-danger mt-1';
+          badge.textContent = '⚠️ Не загрузилось (0×0)';
+        } else if (info.status === 'ok' || info.status === 'retried_ok') {
+          badge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-md badge-success mt-1';
+          badge.textContent = `✓ ${info.width}×${info.height}px${info.status === 'retried_ok' ? ' (retry)' : ''}`;
+        }
+      }
+    }
+
+    function probeSingleProductImage(p) {
+      return new Promise((resolve) => {
+        const clean = safeUrl(p.image);
+        if (!clean) {
+          state.imageRuntime[p.id] = { status: 'failed', width: 0, height: 0 };
+          resolve(false);
+          return;
+        }
+        const probe = new Image();
+        probe.referrerPolicy = 'no-referrer';
+        let retried = false;
+
+        probe.onload = () => {
+          if (probe.complete && probe.naturalWidth > 0) {
+            state.imageRuntime[p.id] = {
+              status: retried ? 'retried_ok' : 'ok',
+              width: probe.naturalWidth,
+              height: probe.naturalHeight
+            };
+            resolve(true);
+          } else {
+            state.imageRuntime[p.id] = { status: 'failed', width: 0, height: 0 };
+            resolve(false);
+          }
+        };
+
+        probe.onerror = () => {
+          if (!retried) {
+            retried = true;
+            const retryUrl = buildRetryImageUrl(clean);
+            if (retryUrl && retryUrl !== clean) {
+              probe.src = retryUrl;
+              return;
+            }
+          }
+          state.imageRuntime[p.id] = { status: 'failed', width: 0, height: 0 };
+          resolve(false);
+        };
+
+        probe.src = clean;
+      });
+    }
+
+    async function probeAllCatalogImages(showFeedback = false) {
+      if (state.probingPhotos) return;
+      state.probingPhotos = true;
+      const batchSize = 15;
+      for (let i = 0; i < state.products.length; i += batchSize) {
+        const slice = state.products.slice(i, i + batchSize);
+        await Promise.all(slice.map(p => probeSingleProductImage(p)));
+      }
+      state.probingPhotos = false;
+      if (state.mode === 'admin' && state.adminTab === 'catalog') {
+        renderAdmCatalog();
+      }
+      if (showFeedback) {
+        const failedCount = state.products.filter(p => state.imageRuntime[p.id]?.status === 'failed').length;
+        if (failedCount === 0) {
+          showToast('✅ Все 100 фото успешно проверены в браузере (naturalWidth > 0)!', 'success');
+        } else {
+          showToast(`⚠️ Обнаружено фото с ошибкой загрузки: ${failedCount}`, 'error');
+        }
+      }
+    }
 
     // ==================== STRICT TIERED PROFIT ENGINE (15% / 10%) ====================
     function calculatePricing(buyCNY, weightKg, qty = 1) {
@@ -1522,6 +2068,63 @@
       return '$' + usd.toFixed(2);
     }
 
+    // ==================== WHATSAPP QUICK-ORDER MESSAGE BUILDERS ====================
+    function buildProductWaMessage(p, qty = 1) {
+      const tr = t();
+      const pr = calculatePricing(p.buyCNY, p.weightKg, qty);
+      const title = p.title[state.locale] || p.title.ru;
+      return `${tr.waHelloProduct}\n` +
+        `• #${p.id} ${title} (${p.spec})\n` +
+        `• ${p.platform} | ×${qty} ${tr.unitPcs}\n` +
+        `• ${formatMoney(pr.finalAmd)}`;
+    }
+
+    function buildCartWaMessage() {
+      const tr = t();
+      let totalAmd = 0;
+      const lines = state.cart.map((c, idx) => {
+        const p = state.products.find(x => x.id === c.id);
+        if (!p) return '';
+        const pr = calculatePricing(p.buyCNY, p.weightKg, 1);
+        const lineTotal = pr.finalAmd * c.qty;
+        totalAmd += lineTotal;
+        const title = p.title[state.locale] || p.title.ru;
+        return `${idx + 1}. #${p.id} ${title} (${p.spec}, ${p.platform}) ×${c.qty} — ${formatMoney(lineTotal)}`;
+      }).filter(Boolean);
+
+      const nameVal = document.getElementById('chkName')?.value?.trim() || '';
+      const addrVal = document.getElementById('chkAddr')?.value?.trim() || '';
+      let msg = `${tr.waHelloCart}\n` + lines.join('\n') + `\n\n${tr.cartTotal}: ${formatMoney(totalAmd)}`;
+      if (nameVal) msg += `\n👤 ${nameVal}`;
+      if (addrVal) msg += `\n📍 ${addrVal}`;
+      return msg;
+    }
+
+    function buildOrderWaMessage(order) {
+      const tr = t();
+      const lines = order.items.map((it, idx) => `${idx + 1}. ${it.title} ×${it.qty}`).join('\n');
+      return `${tr.waHelloOrder} ${order.id}\n` +
+        `${lines}\n` +
+        `💰 ${formatMoney(order.totalAmd)}\n` +
+        `👤 ${order.customer.name} (${order.customer.address})`;
+    }
+
+    function buildCalcWaMessage() {
+      const tr = t();
+      const urlRaw = document.getElementById('calcUrl').value.trim();
+      const name = document.getElementById('calcItemName').value.trim() || `${state.calcPlatform} Item`;
+      const cny = Math.max(1, parseFloat(document.getElementById('calcCny').value) || 1);
+      const qty = Math.max(1, Math.min(99, parseInt(document.getElementById('calcQty').value, 10) || 1));
+      const wt = Math.max(0.05, parseFloat(document.getElementById('calcWeight').value) || 0.05);
+      const pr = calculatePricing(cny, wt, qty);
+
+      return `${tr.waHelloCalc}\n` +
+        `• ${state.calcPlatform}: ${name}\n` +
+        (urlRaw ? `• URL: ${urlRaw}\n` : '') +
+        `• ¥${cny} × ${qty} (${wt} ${tr.kg})\n` +
+        `• ${tr.calcTotalLbl}: ${formatMoney(pr.finalAmd)}`;
+    }
+
     // ==================== FLASH DEAL COUNTDOWN ====================
     function startFlashTimer() {
       let secs = 4 * 3600 + 42 * 60 + 18;
@@ -1543,6 +2146,48 @@
       icon.innerHTML = state.theme === 'dark'
         ? '<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
         : '<svg class="w-4 h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    }
+
+    // ==================== SYNC DYNAMIC CONTACTS IN DOM ====================
+    function syncContactDomLinks() {
+      const tr = t();
+      const waHref = buildWhatsAppUrl();
+      const tgHref = getTelegramChannelUrl();
+      const telRaw = state.settings.phoneCallNumber || OFFICIAL_CONTACTS.phoneRaw;
+      const telHref = safeTelHref(telRaw);
+      const emailVal = state.settings.supportEmail || OFFICIAL_CONTACTS.email;
+      const mailHref = safeMailtoHref(emailVal);
+
+      const waDisp = formatArmenianPhone(state.settings.whatsappNumber || OFFICIAL_CONTACTS.whatsappRaw, OFFICIAL_CONTACTS.whatsappDisplay);
+      const telDisp = formatArmenianPhone(telRaw, OFFICIAL_CONTACTS.phoneDisplay);
+
+      ['topWaLink', 'sideWaSupport', 'footerWaLink', 'fabWaBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waHref;
+      });
+      ['topTgLink', 'uiHeroCtaTg', 'footerTgLink', 'fabTgBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = tgHref;
+      });
+
+      const fTel = document.getElementById('footerTelLink');
+      if (fTel) fTel.href = telHref;
+      const fMail = document.getElementById('footerMailLink');
+      if (fMail) fMail.href = mailHref;
+
+      document.getElementById('uiTopTgLabel').textContent = tr.topTg;
+      document.getElementById('uiFooterAbout').textContent = tr.footerAbout;
+      document.getElementById('uiFooterContactsTitle').textContent = tr.footerContactsTitle;
+      document.getElementById('uiFooterWaLbl').textContent = tr.footerWaLbl;
+      document.getElementById('uiFooterWaVal').textContent = waDisp;
+      document.getElementById('uiFooterTgLbl').textContent = tr.footerTgLbl;
+      document.getElementById('uiFooterTelLbl').textContent = tr.footerTelLbl;
+      document.getElementById('uiFooterTelVal').textContent = telDisp;
+      document.getElementById('uiFooterMailLbl').textContent = tr.footerMailLbl;
+      document.getElementById('uiFooterMailVal').textContent = emailVal;
+
+      document.getElementById('uiFabWa').textContent = tr.fabWa;
+      document.getElementById('uiFabTg').textContent = tr.fabTg;
     }
 
     // ==================== FULL UI RENDER ====================
@@ -1586,6 +2231,7 @@
       document.getElementById('uiHeroDesc').textContent = tr.heroDesc;
       document.getElementById('uiHeroCta1').textContent = tr.heroCta1;
       document.getElementById('uiHeroCta2').textContent = tr.heroCta2;
+      document.getElementById('uiHeroCtaTg').textContent = tr.heroCtaTg;
       document.getElementById('uiSideCard1Title').textContent = tr.side1Title;
       document.getElementById('uiSideCard1Sub').textContent = tr.side1Sub;
       document.getElementById('uiSideCard2Title').textContent = tr.side2Title;
@@ -1622,6 +2268,7 @@
       document.getElementById('uiCalcTotalLbl').textContent = tr.calcTotalLbl;
       document.getElementById('uiCalcNote').textContent = tr.calcNote;
       document.getElementById('uiCalcSubmitBtn').textContent = tr.calcSubmitBtn;
+      document.getElementById('uiCalcWaBtn').innerHTML = `<span>💬</span><span>${escapeHTML(tr.calcWaDirectBtn)}</span>`;
 
       document.getElementById('uiTrackTitle').textContent = tr.trackTitle;
       document.getElementById('uiTrackSub').textContent = tr.trackSub;
@@ -1641,12 +2288,14 @@
       document.getElementById('uiAdmCatListTitle').textContent = tr.admCatListTitle;
       document.getElementById('uiAdmSecTitle').textContent = tr.admSecTitle;
 
+      syncContactDomLinks();
       renderCategories();
       renderPlatformFilters();
       renderTierPills();
       renderCatalog();
       renderCalcPlatforms();
       updateBuyoutCalc();
+      renderBuyoutOrderConfirmation();
       renderTrackDemos();
       updateCartBadge();
       updateFavBadge();
@@ -1675,31 +2324,40 @@
           <span class="w-9 h-9 rounded-xl bg-subtle flex items-center justify-center text-lg shrink-0">${ico}</span>
           <div>
             <div class="text-xs sm:text-sm font-bold text-primary whitespace-nowrap leading-tight">${escapeHTML(tr.cats[k])}</div>
-            <div class="text-[11px] text-secondary">${counts[k] || 0} items</div>
+            <div class="text-[11px] text-secondary">${counts[k] || 0}</div>
           </div>
         </button>`;
       }).join('');
     }
 
     function renderPlatformFilters() {
+      const tr = t();
       const plats = ['all', '1688', 'Taobao', 'Poizon', 'Pinduoduo'];
       document.getElementById('platformFilterPills').innerHTML = plats.map(pl => {
         const active = state.platformFilter === pl;
-        const label = pl === 'all' ? 'All Stores' : pl;
-        return `<button data-action="set-plat-filter" data-plat="${pl}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? (pl === 'all' ? 'btn-accent' : 'plat-' + pl + ' shadow-sm') : 'btn-subtle'}">${escapeHTML(label)}</button>`;
+        const label = pl === 'all' ? tr.allStores : pl;
+        return `<button data-action="set-plat-filter" data-plat="${pl}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition shrink-0 ${active ? (pl === 'all' ? 'btn-accent' : 'plat-' + pl + ' shadow-sm') : 'btn-subtle'}">${escapeHTML(label)}</button>`;
       }).join('');
     }
 
     function renderTierPills() {
       const tr = t();
       const keys = ['all', 'budget', 'premium', 'favorites'];
-      document.getElementById('tierPills').innerHTML = keys.map(k => {
+      const hasActiveFilters = state.category !== 'all' || state.platformFilter !== 'all' || state.tierFilter !== 'all' || state.searchQuery.trim() !== '';
+
+      let html = keys.map(k => {
         const active = state.tierFilter === k;
         const extra = k === 'favorites' ? ` (${state.favorites.length})` : '';
-        return `<button data-action="set-tier" data-tier="${k}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? 'btn-accent shadow-sm' : 'bg-card text-secondary border border-main hover:border-teal-500 hover:text-primary'}">
+        return `<button data-action="set-tier" data-tier="${k}" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition ${active ? 'btn-accent shadow-sm' : 'bg-card text-secondary border border-main hover:border-teal-500 hover:text-primary'}">
           ${escapeHTML(tr.tiers[k])}${extra}
         </button>`;
       }).join('');
+
+      if (hasActiveFilters) {
+        html += `<button data-action="reset-filters" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 badge-danger transition">${escapeHTML(tr.resetFilters)}</button>`;
+      }
+
+      document.getElementById('tierPills').innerHTML = html;
     }
 
     function getFilteredProducts() {
@@ -1714,7 +2372,7 @@
 
       if (q) {
         list = list.filter(({ p }) => {
-          const hay = `${p.title.ru} ${p.title.hy} ${p.title.en} ${p.desc.ru} ${p.desc.hy} ${p.desc.en} ${p.spec} ${p.platform} ${p.storeName || ''}`.toLowerCase();
+          const hay = `${p.id} ${p.title.ru} ${p.title.hy} ${p.title.en} ${p.desc.ru} ${p.desc.hy} ${p.desc.en} ${p.spec} ${p.platform} ${p.storeName || ''}`.toLowerCase();
           return hay.includes(q);
         });
       }
@@ -1735,7 +2393,10 @@
       document.getElementById('catalogCountPill').textContent = `${filtered.length}`;
 
       if (!slice.length) {
-        grid.innerHTML = `<div class="col-span-full bg-card border border-main rounded-3xl text-center py-14 text-secondary text-sm">0 results</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-card border border-main rounded-3xl text-center py-14 px-4 space-y-3">
+          <div class="text-secondary text-sm font-semibold">0 results</div>
+          <button data-action="reset-filters" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">${escapeHTML(tr.resetFilters)}</button>
+        </div>`;
         document.getElementById('paginationBar').innerHTML = '';
         return;
       }
@@ -1748,15 +2409,15 @@
         const disc = p.discountPct || 28;
         const oldRetailAmd = Math.round((pr.finalAmd / (1 - disc / 100)) / 50) * 50;
         const isStoreImg = p.photoVerifiedFromStore || isChineseStoreImageUrl(p.image);
+        const waUrl = buildWhatsAppUrl(buildProductWaMessage(p, cartItem ? cartItem.qty : 1));
 
         return `
-          <article class="product-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <article class="product-card rounded-2xl overflow-hidden flex flex-col justify-between group min-w-0">
             <div>
-              <div class="relative aspect-square bg-subtle overflow-hidden">
+              <div class="relative aspect-square bg-subtle img-skeleton overflow-hidden">
                 <img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(title)}" loading="lazy" referrerpolicy="no-referrer"
                   data-action="open-modal" data-id="${p.id}"
-                  data-fallback-cat="${escapeHTML(p.category)}" data-fallback-title="${escapeHTML(title)}"
-                  class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105 product-img" />
+                  class="w-full h-full object-cover cursor-pointer img-smooth group-hover:scale-105 product-img" />
 
                 <!-- Top-Left Marketplace Badges -->
                 <div class="absolute top-2 left-2 flex flex-col items-start gap-1 pointer-events-none">
@@ -1780,19 +2441,19 @@
               </div>
 
               <!-- Price-First Marketplace Content -->
-              <div class="p-3 pb-2">
+              <div class="p-2.5 sm:p-3 pb-1.5">
                 <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="text-base sm:text-lg font-black tracking-tight text-primary">${escapeHTML(formatMoney(pr.finalAmd))}</span>
-                  <span class="text-[11px] text-muted line-through">${escapeHTML(formatMoney(oldRetailAmd))}</span>
+                  <span class="text-[15px] sm:text-lg font-black tracking-tight text-primary">${escapeHTML(formatMoney(pr.finalAmd))}</span>
+                  <span class="text-[10px] sm:text-[11px] text-muted line-through">${escapeHTML(formatMoney(oldRetailAmd))}</span>
                 </div>
 
-                <h3 data-action="open-modal" data-id="${p.id}" class="font-semibold text-primary text-xs sm:text-[13px] leading-snug line-clamp-2 mt-1.5 cursor-pointer hover:text-teal-600 transition min-h-[2.4em]">${escapeHTML(title)}</h3>
+                <h3 data-action="open-modal" data-id="${p.id}" class="font-semibold text-primary text-xs sm:text-[13px] leading-snug line-clamp-2 mt-1 cursor-pointer hover:text-teal-600 transition min-h-[2.4em]">${escapeHTML(title)}</h3>
 
-                <div class="flex items-center justify-between gap-1 text-[11px] text-secondary mt-2">
-                  <div class="flex items-center gap-1 truncate">
-                    <span class="font-bold" style="color:var(--warning)">★ ${p.rating}</span>
-                    <span class="text-muted">·</span>
-                    <span class="truncate">${p.salesCount} ${escapeHTML(tr.sold)}</span>
+                <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-secondary mt-2">
+                  <div class="flex items-center gap-1 min-w-0">
+                    <span class="font-bold shrink-0" style="color:var(--warning)">★ ${p.rating}</span>
+                    <span class="text-muted hidden sm:inline">·</span>
+                    <span class="truncate hidden sm:inline">${p.salesCount} ${escapeHTML(tr.sold)}</span>
                   </div>
                   <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-subtle text-secondary shrink-0">${escapeHTML(tr.deliveryShort)}</span>
                 </div>
@@ -1804,29 +2465,33 @@
               </div>
             </div>
 
-            <!-- Interactive Marketplace Cart Control -->
-            <div class="p-3 pt-1">
+            <!-- Interactive Marketplace Cart + 1-Click WhatsApp Quick Order -->
+            <div class="p-2.5 sm:p-3 pt-1.5 space-y-1.5">
               ${cartItem ? `
                 <div class="flex items-center justify-between rounded-xl border-2 p-0.5 bg-subtle" style="border-color: var(--accent);">
-                  <button data-action="card-cart-qty" data-id="${p.id}" data-delta="-1" class="w-8 h-8 rounded-lg bg-card text-primary font-black text-sm hover:opacity-80">−</button>
-                  <span class="text-xs font-extrabold text-primary">${cartItem.qty} шт.</span>
-                  <button data-action="card-cart-qty" data-id="${p.id}" data-delta="1" class="w-8 h-8 rounded-lg btn-accent font-black text-sm">+</button>
+                  <button data-action="card-cart-qty" data-id="${p.id}" data-delta="-1" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-card text-primary font-black text-sm hover:opacity-80">−</button>
+                  <span class="text-xs font-extrabold text-primary">${cartItem.qty} ${escapeHTML(tr.unitPcs)}</span>
+                  <button data-action="card-cart-qty" data-id="${p.id}" data-delta="1" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg btn-accent font-black text-sm">+</button>
                 </div>
               ` : `
-                <button data-action="add-cart" data-id="${p.id}" class="w-full py-2.5 px-3 rounded-xl btn-accent text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-                  <span>${escapeHTML(tr.btnCart)}</span>
+                <button data-action="add-cart" data-id="${p.id}" class="w-full py-2 sm:py-2.5 px-2.5 rounded-xl btn-accent text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                  <span class="truncate">${escapeHTML(tr.btnCart)}</span>
                 </button>
               `}
+              <a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer"
+                class="w-full py-1.5 px-2 rounded-xl btn-whatsapp-soft text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1">
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 0C5.385 0 0 5.388 0 12.036c0 2.123.553 4.195 1.604 6.02L.057 24l6.101-1.599a11.99 11.99 0 0 0 5.873 1.547h.005c6.644 0 12.03-5.388 12.03-12.036C24.066 5.388 18.678 0 12.031 0zm6.564 17.12c-.277.781-1.624 1.495-2.253 1.589-.578.086-1.31.122-2.115-.134-.488-.155-1.114-.363-1.915-.709-3.368-1.454-5.568-4.844-5.736-5.069-.168-.224-1.37-1.823-1.37-3.477 0-1.654.866-2.467 1.174-2.804.308-.336.671-.42.895-.42.224 0 .447.002.643.012.206.01.482-.078.754.576.279.672.95 2.326 1.034 2.494.084.168.14.364.028.588-.112.224-.168.364-.336.56-.168.196-.353.438-.503.588-.168.168-.343.35-.147.686.196.336.87 1.435 1.868 2.325 1.283 1.144 2.364 1.499 2.7 1.667.336.168.531.14.727-.084.196-.224.839-.98 1.063-1.316.224-.336.447-.28.755-.168.308.112 1.957.923 2.293 1.091.336.168.56.252.643.392.084.14.084.812-.193 1.593z"/></svg>
+                <span class="truncate">${escapeHTML(tr.btnQuickWa)}</span>
+              </a>
             </div>
           </article>
         `;
       }).join('');
 
       grid.querySelectorAll('img.product-img').forEach(img => {
-        img.addEventListener('error', () => {
-          img.src = makeFallbackSvg(img.dataset.fallbackTitle, img.dataset.fallbackCat);
-        }, { once: true });
+        const p = state.products.find(x => x.id === Number(img.dataset.id));
+        bindManagedImage(img, p);
       });
 
       const pag = document.getElementById('paginationBar');
@@ -1858,11 +2523,12 @@
       const isFav = state.favorites.includes(p.id);
       const isStoreImg = p.photoVerifiedFromStore || isChineseStoreImageUrl(p.image);
       const sourceHref = safeUrl(p.sourceUrl) || buildChineseStoreUrl(p.platform, p.imgKey, p.spec);
+      const waQuickHref = buildWhatsAppUrl(buildProductWaMessage(p, state.modalQty));
 
       const body = document.getElementById('productModalBody');
       body.innerHTML = `
         <div class="flex items-start justify-between gap-4 mb-4">
-          <div class="space-y-1">
+          <div class="space-y-1 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md plat-${escapeHTML(p.platform)}">${escapeHTML(p.platform)}</span>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-md badge-accent">${escapeHTML(tr.cats[p.category])}</span>
@@ -1882,14 +2548,14 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-3">
-            <div class="relative aspect-square rounded-2xl overflow-hidden bg-subtle border border-main">
-              <img id="modalMainImg" src="${escapeHTML(imgUrl)}" alt="${escapeHTML(title)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-subtle img-skeleton border border-main">
+              <img id="modalMainImg" src="${escapeHTML(imgUrl)}" alt="${escapeHTML(title)}" referrerpolicy="no-referrer" class="w-full h-full object-cover img-smooth" />
               <span class="absolute top-3 left-3 text-xs font-black px-2 py-1 rounded-lg badge-promo shadow-sm">-${disc}%</span>
             </div>
 
             <!-- Chinese Store Origin & Photo Verification Card -->
             <div class="bg-subtle border border-main rounded-2xl p-3.5 space-y-2 text-xs">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-bold text-primary">🏪 ${escapeHTML(tr.sourceStoreLbl)}: ${escapeHTML(p.storeName || p.platform)}</span>
                 <span class="px-2 py-0.5 rounded-md font-bold text-[10px] ${isStoreImg ? 'badge-success' : 'badge-warning'}">
                   ${isStoreImg ? '✅ ' + escapeHTML(tr.photoOriginStore) : '🖼️ ' + escapeHTML(tr.photoOriginStudio)}
@@ -1907,11 +2573,11 @@
           <div class="flex flex-col justify-between space-y-4">
             <div class="space-y-3.5">
               <div class="bg-subtle border border-main rounded-2xl p-4">
-                <div class="flex items-baseline gap-2.5">
+                <div class="flex items-baseline gap-2.5 flex-wrap">
                   <span class="text-2xl sm:text-3xl font-black text-primary">${escapeHTML(formatMoney(pr.finalAmd))}</span>
                   <span class="text-sm text-muted line-through">${escapeHTML(formatMoney(oldRetailAmd))}</span>
                 </div>
-                <div class="text-xs text-secondary mt-1">Цена включает выкуп (¥${p.buyCNY} × ${state.modalQty}) + карго в Армению</div>
+                <div class="text-xs text-secondary mt-1">¥${p.buyCNY} × ${state.modalQty} · ${escapeHTML(tr.delivery)}</div>
               </div>
 
               <p class="text-sm text-secondary leading-relaxed">${escapeHTML(desc)}</p>
@@ -1924,7 +2590,7 @@
               </div>
             </div>
 
-            <div class="space-y-3 pt-3 border-t border-main">
+            <div class="space-y-2.5 pt-3 border-t border-main">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-secondary uppercase">Quantity</span>
                 <div class="flex items-center gap-2 bg-subtle border border-main rounded-xl p-1">
@@ -1936,12 +2602,16 @@
               <button data-action="modal-add-cart" class="w-full py-3.5 rounded-xl btn-accent font-extrabold text-sm shadow-sm">
                 ${escapeHTML(tr.btnCart)} · ${escapeHTML(formatMoney(pr.finalAmd))}
               </button>
+              <a href="${escapeHTML(waQuickHref)}" target="_blank" rel="noopener noreferrer"
+                class="w-full py-3 rounded-xl btn-whatsapp font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2">
+                <span>💬</span>
+                <span>${escapeHTML(tr.btnQuickWa)} · ${escapeHTML(formatMoney(pr.finalAmd))}</span>
+              </a>
             </div>
           </div>
         </div>
       `;
-      const mImg = document.getElementById('modalMainImg');
-      if (mImg) mImg.addEventListener('error', () => { mImg.src = makeFallbackSvg(title, p.category); }, { once: true });
+      bindManagedImage(document.getElementById('modalMainImg'), p, title);
       document.getElementById('productModal').classList.remove('hidden');
     }
 
@@ -1950,12 +2620,48 @@
       state.modalProductId = null;
     }
 
-    // ==================== BUYOUT CALCULATOR ====================
+    // ==================== BUYOUT CALCULATOR WITH URL AUTO-DETECT ====================
     function renderCalcPlatforms() {
       const list = ['1688', 'Taobao', 'Poizon', 'Pinduoduo'];
+      const placeholders = {
+        '1688': 'https://detail.1688.com/offer/...',
+        'Taobao': 'https://item.taobao.com/item.htm?id=...',
+        'Poizon': 'https://www.dewu.com/product/...',
+        'Pinduoduo': 'https://mobile.yangkeduo.com/goods.html?...'
+      };
       document.getElementById('calcPlatformPills').innerHTML = list.map(pl => `
-        <button data-action="set-calc-plat" data-plat="${pl}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${state.calcPlatform === pl ? 'plat-' + pl + ' shadow-sm' : 'btn-subtle'}">${pl}</button>
+        <button data-action="set-calc-plat" data-plat="${pl}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${state.calcPlatform === pl ? 'plat-' + pl + ' shadow-sm ring-2 ring-offset-1 ring-teal-500/40' : 'btn-subtle'}">${pl}</button>
       `).join('');
+
+      const urlInp = document.getElementById('calcUrl');
+      if (urlInp && !urlInp.value) {
+        urlInp.placeholder = placeholders[state.calcPlatform] || placeholders['1688'];
+      }
+
+      const badge = document.getElementById('calcAutoDetectBadge');
+      if (badge) {
+        if (state.calcAutoDetectedPlat) {
+          badge.textContent = `✓ ${t().calcAutoDetected} ${state.calcAutoDetectedPlat}`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function handleCalcUrlAutoDetect(rawVal) {
+      const detected = detectPlatformFromUrl(rawVal);
+      if (detected) {
+        state.calcAutoDetectedPlat = detected;
+        if (state.calcPlatform !== detected) {
+          state.calcPlatform = detected;
+        }
+        renderCalcPlatforms();
+        updateBuyoutCalc();
+      } else if (!rawVal || !rawVal.trim()) {
+        state.calcAutoDetectedPlat = null;
+        renderCalcPlatforms();
+      }
     }
 
     function updateBuyoutCalc() {
@@ -1967,15 +2673,58 @@
 
       document.getElementById('calcTierBadge').textContent = `${state.calcPlatform} · ${pr.appliedTier}% Tier`;
       document.getElementById('calcBreakdown').innerHTML = `
-        <div class="flex justify-between"><span class="text-secondary">${escapeHTML(tr.calcRowGoods)} (¥${cny}×${qty})</span><strong class="text-primary">${escapeHTML(formatMoney(pr.goodsAmd))}</strong></div>
-        <div class="flex justify-between"><span class="text-secondary">${escapeHTML(tr.calcRowCargo)} (${(wt * qty).toFixed(2)} ${escapeHTML(tr.kg)})</span><strong class="text-primary">${escapeHTML(formatMoney(pr.cargoAmd))}</strong></div>
-        <div class="flex justify-between"><span class="text-secondary">${escapeHTML(tr.calcRowService)} (${pr.netMarginPct.toFixed(1)}%)</span><strong style="color:var(--success)">${escapeHTML(formatMoney(pr.profitAmd))}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-secondary">${escapeHTML(tr.calcRowGoods)} (¥${cny}×${qty})</span><strong class="text-primary">${escapeHTML(formatMoney(pr.goodsAmd))}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-secondary">${escapeHTML(tr.calcRowCargo)} (${(wt * qty).toFixed(2)} ${escapeHTML(tr.kg)})</span><strong class="text-primary">${escapeHTML(formatMoney(pr.cargoAmd))}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-secondary">${escapeHTML(tr.calcRowService)} (${pr.netMarginPct.toFixed(1)}%)</span><strong style="color:var(--success)">${escapeHTML(formatMoney(pr.profitAmd))}</strong></div>
       `;
       document.getElementById('calcTotalVal').textContent = formatMoney(pr.finalAmd);
     }
 
+    function renderBuyoutOrderConfirmation() {
+      const box = document.getElementById('calcOrderConfirm');
+      if (!box) return;
+      if (!state.lastBuyoutOrder) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const tr = t();
+      const ord = state.lastBuyoutOrder;
+      const waOrderHref = buildWhatsAppUrl(buildOrderWaMessage(ord));
+      const tgHref = getTelegramChannelUrl();
+      const telHref = safeTelHref(state.settings.phoneCallNumber || OFFICIAL_CONTACTS.phoneRaw);
+      const telDisp = formatArmenianPhone(state.settings.phoneCallNumber || OFFICIAL_CONTACTS.phoneRaw, OFFICIAL_CONTACTS.phoneDisplay);
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="bg-card border border-main rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-primary">✅ ${escapeHTML(tr.orderOk)}</span>
+            <span class="font-mono font-black text-sm px-2.5 py-0.5 rounded-lg badge-success">${escapeHTML(ord.id)}</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <a href="${escapeHTML(waOrderHref)}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-3 rounded-xl btn-whatsapp text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span>💬</span>
+              <span>${escapeHTML(tr.orderWriteWa)} (${escapeHTML(ord.id)})</span>
+            </a>
+            <a href="${escapeHTML(tgHref)}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-3 rounded-xl btn-telegram text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span>📢</span>
+              <span>${escapeHTML(tr.orderOpenTg)}</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-secondary pt-1">
+            <a href="${escapeHTML(telHref)}" class="font-semibold hover:text-primary">📞 ${escapeHTML(tr.orderCallLbl)} ${escapeHTML(telDisp)}</a>
+            <button data-action="fill-track" data-id="${escapeHTML(ord.id)}" class="font-bold hover:underline" style="color:var(--accent)">${escapeHTML(tr.trackNow)}</button>
+          </div>
+        </div>
+      `;
+    }
+
     function submitBuyoutOrder() {
       const urlRaw = document.getElementById('calcUrl').value.trim();
+      handleCalcUrlAutoDetect(urlRaw);
       const url = safeUrl(urlRaw) || `https://${state.calcPlatform.toLowerCase()}.com`;
       const name = document.getElementById('calcItemName').value.trim() || `${state.calcPlatform} Custom Item`;
       const cny = Math.max(1, parseFloat(document.getElementById('calcCny').value) || 1);
@@ -1996,7 +2745,9 @@
       };
 
       state.orders.unshift(order);
+      state.lastBuyoutOrder = order;
       saveAppState();
+      renderBuyoutOrderConfirmation();
       renderTrackDemos();
       document.getElementById('trackInput').value = id;
       trackOrder();
@@ -2019,10 +2770,14 @@
 
       box.classList.remove('hidden');
       if (!ord) {
-        box.innerHTML = `<div class="text-sm font-semibold" style="color:var(--danger)">${escapeHTML(tr.trackNotFound)}</div>`;
+        box.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm font-semibold" style="color:var(--danger)">${escapeHTML(tr.trackNotFound)}</div>
+          <a href="${escapeHTML(buildWhatsAppUrl('ArmChin Track Help: ' + q))}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl btn-whatsapp text-xs font-bold w-fit">💬 WhatsApp</a>
+        </div>`;
         return;
       }
 
+      const waTrackHref = buildWhatsAppUrl(buildOrderWaMessage(ord));
       box.innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-main">
           <div>
@@ -2030,7 +2785,10 @@
             <span class="ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full badge-success">${escapeHTML(tr.steps[ord.statusIdx] || tr.steps[0])}</span>
             <div class="text-xs text-secondary mt-1">${escapeHTML(ord.customer.name)} · ${escapeHTML(ord.customer.address)}</div>
           </div>
-          <div class="text-base font-extrabold text-primary">${escapeHTML(formatMoney(ord.totalAmd))}</div>
+          <div class="flex items-center gap-2.5">
+            <div class="text-base font-extrabold text-primary">${escapeHTML(formatMoney(ord.totalAmd))}</div>
+            <a href="${escapeHTML(waTrackHref)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl btn-whatsapp-soft text-xs font-bold">💬 WhatsApp</a>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-4">
           ${tr.steps.map((st, i) => {
@@ -2038,7 +2796,7 @@
             const cur = i === ord.statusIdx;
             return `<div class="p-3 rounded-xl border ${cur ? 'border-teal-500 bg-card' : done ? 'border-main bg-card/60' : 'border-soft opacity-50'}">
               <div class="flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${done ? 'btn-accent' : 'bg-subtle text-secondary'}">${done ? '✓' : i + 1}</span>
+                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${done ? 'btn-accent' : 'bg-subtle text-secondary'}">${done ? '✓' : i + 1}</span>
                 <span class="text-xs font-semibold text-primary">${escapeHTML(st)}</span>
               </div>
             </div>`;
@@ -2103,20 +2861,51 @@
 
       if (state.lastOrder) {
         const o = state.lastOrder;
+        const waOrderHref = buildWhatsAppUrl(buildOrderWaMessage(o));
+        const tgHref = getTelegramChannelUrl();
+        const telHref = safeTelHref(state.settings.phoneCallNumber || OFFICIAL_CONTACTS.phoneRaw);
+        const telDisp = formatArmenianPhone(state.settings.phoneCallNumber || OFFICIAL_CONTACTS.phoneRaw, OFFICIAL_CONTACTS.phoneDisplay);
+        const emailVal = state.settings.supportEmail || OFFICIAL_CONTACTS.email;
+
         body.innerHTML = `
-          <div class="text-center py-8 space-y-4">
+          <div class="text-center py-6 space-y-4">
             <div class="w-16 h-16 mx-auto rounded-full badge-success flex items-center justify-center text-3xl font-bold">✓</div>
             <h4 class="text-xl font-extrabold text-primary">${escapeHTML(tr.orderOk)}</h4>
             <p class="text-sm text-secondary">${escapeHTML(tr.orderTrack)}</p>
             <div class="inline-block px-4 py-2 rounded-xl bg-subtle border border-main font-mono font-extrabold text-lg text-primary">${escapeHTML(o.id)}</div>
-            <button data-action="track-last" data-id="${escapeHTML(o.id)}" class="block w-full py-3 rounded-xl btn-accent font-bold text-sm">${escapeHTML(tr.trackNow)}</button>
+
+            <div class="space-y-2.5 pt-2 text-left">
+              <a href="${escapeHTML(waOrderHref)}" target="_blank" rel="noopener noreferrer"
+                class="w-full py-3 px-4 rounded-xl btn-whatsapp font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+                <span>💬</span>
+                <span>${escapeHTML(tr.orderWriteWa)} (${escapeHTML(o.id)})</span>
+              </a>
+              <a href="${escapeHTML(tgHref)}" target="_blank" rel="noopener noreferrer"
+                class="w-full py-3 px-4 rounded-xl btn-telegram font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+                <span>📢</span>
+                <span>${escapeHTML(tr.orderOpenTg)}</span>
+              </a>
+              <button data-action="track-last" data-id="${escapeHTML(o.id)}" class="block w-full py-3 rounded-xl btn-accent font-bold text-xs sm:text-sm text-center">${escapeHTML(tr.trackNow)}</button>
+            </div>
+
+            <div class="pt-3 border-t border-soft flex flex-col gap-1 text-xs text-secondary">
+              <a href="${escapeHTML(telHref)}" class="hover:text-primary font-semibold">📞 ${escapeHTML(tr.orderCallLbl)} ${escapeHTML(telDisp)}</a>
+              <a href="${escapeHTML(safeMailtoHref(emailVal))}" class="hover:text-primary">✉️ ${escapeHTML(emailVal)}</a>
+            </div>
           </div>
         `;
         return;
       }
 
       if (!state.cart.length) {
-        body.innerHTML = `<div class="text-center py-14 space-y-2"><div class="font-bold text-primary">${escapeHTML(tr.cartEmpty)}</div><p class="text-xs text-secondary">${escapeHTML(tr.cartEmptySub)}</p></div>`;
+        body.innerHTML = `<div class="text-center py-14 space-y-3">
+          <div class="font-bold text-primary">${escapeHTML(tr.cartEmpty)}</div>
+          <p class="text-xs text-secondary">${escapeHTML(tr.cartEmptySub)}</p>
+          <div class="pt-3 flex justify-center gap-2">
+            <a href="${escapeHTML(buildWhatsAppUrl())}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl btn-whatsapp text-xs font-bold">💬 WhatsApp</a>
+            <a href="${escapeHTML(getTelegramChannelUrl())}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl btn-telegram text-xs font-bold">📢 Telegram</a>
+          </div>
+        </div>`;
         return;
       }
 
@@ -2129,12 +2918,12 @@
         const title = p.title[state.locale] || p.title.ru;
         return `
           <div class="bg-subtle border border-main rounded-2xl p-3 flex items-center gap-3">
-            <img src="${escapeHTML(safeUrl(p.image) || makeFallbackSvg(title, p.category))}" referrerpolicy="no-referrer" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <img src="${escapeHTML(safeUrl(p.image) || makeFallbackSvg(title, p.category))}" alt="${escapeHTML(title)}" referrerpolicy="no-referrer" data-cart-img-id="${p.id}" class="w-12 h-12 rounded-xl object-cover shrink-0 cart-item-img" />
             <div class="min-w-0 flex-1">
               <div class="text-xs font-bold text-primary truncate">${escapeHTML(title)}</div>
               <div class="text-xs font-bold mt-0.5" style="color:var(--accent)">${escapeHTML(formatMoney(pr.finalAmd))} × ${c.qty}</div>
             </div>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1 shrink-0">
               <button data-action="cart-qty" data-id="${p.id}" data-delta="-1" class="w-7 h-7 rounded-lg bg-card border border-main text-primary font-bold">−</button>
               <span class="w-5 text-center text-xs font-bold text-primary">${c.qty}</span>
               <button data-action="cart-qty" data-id="${p.id}" data-delta="1" class="w-7 h-7 rounded-lg bg-card border border-main text-primary font-bold">+</button>
@@ -2154,9 +2943,18 @@
           <input id="chkName" required minlength="2" type="text" placeholder="${escapeHTML(tr.chkName)}" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
           <input id="chkPhone" required minlength="5" type="text" placeholder="${escapeHTML(tr.chkPhone)}" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
           <input id="chkAddr" required minlength="3" type="text" placeholder="${escapeHTML(tr.chkAddr)}" class="w-full px-3.5 py-2.5 rounded-xl input-field text-sm" />
-          <button type="submit" class="w-full py-3.5 rounded-xl btn-accent font-extrabold text-sm">${escapeHTML(tr.chkSubmit)} · ${escapeHTML(formatMoney(totalAmd))}</button>
+          <button type="submit" class="w-full py-3.5 rounded-xl btn-accent font-extrabold text-sm shadow-sm">${escapeHTML(tr.chkSubmit)} · ${escapeHTML(formatMoney(totalAmd))}</button>
+          <button type="button" data-action="cart-wa-quick" class="w-full py-3 rounded-xl btn-whatsapp font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2">
+            <span>💬</span>
+            <span>${escapeHTML(tr.btnCartWa)}</span>
+          </button>
         </form>
       `;
+
+      body.querySelectorAll('img.cart-item-img').forEach(img => {
+        const p = state.products.find(x => x.id === Number(img.dataset.cartImgId));
+        bindManagedImage(img, p);
+      });
     }
 
     function handleCheckoutSubmit(e) {
@@ -2211,7 +3009,13 @@
       });
       if (state.adminTab === 'orders') renderAdmOrders();
       if (state.adminTab === 'pricing') renderAdmPricing();
-      if (state.adminTab === 'catalog') renderAdmCatalog();
+      if (state.adminTab === 'catalog') {
+        renderAdmCatalog();
+        const checkedCount = Object.keys(state.imageRuntime).length;
+        if (checkedCount < state.products.length && !state.probingPhotos) {
+          probeAllCatalogImages(false);
+        }
+      }
       if (state.adminTab === 'integrations') renderAdmIntegrations();
     }
 
@@ -2253,7 +3057,8 @@
 
     function runFullAudit() {
       const s = state.settings;
-      let lowCount = 0, highCount = 0, profitPass = 0, descPass = 0, photoPass = 0, storePhotoCount = 0;
+      let lowCount = 0, highCount = 0, profitPass = 0, descPass = 0, photoUrlPass = 0, storePhotoCount = 0;
+      let runtimeOkCount = 0, runtimeFailedCount = 0;
       let minLowM = 999, minHighM = 999;
 
       state.products.forEach(p => {
@@ -2268,11 +3073,22 @@
           if (pr.netMarginPct >= 9.99) profitPass++;
         }
         if (p.desc && p.desc.ru && p.desc.hy && p.desc.en) descPass++;
-        if (typeof p.image === 'string' && safeUrl(p.image)) photoPass++;
+        if (typeof p.image === 'string' && safeUrl(p.image)) photoUrlPass++;
         if (p.photoVerifiedFromStore || isChineseStoreImageUrl(p.image)) storePhotoCount++;
+
+        const rt = state.imageRuntime[p.id];
+        if (rt) {
+          if (rt.status === 'ok' || rt.status === 'retried_ok') runtimeOkCount++;
+          else if (rt.status === 'failed') runtimeFailedCount++;
+        }
       });
 
-      return { total: state.products.length, lowCount, highCount, profitPass, descPass, photoPass, storePhotoCount, minLowM, minHighM };
+      return {
+        total: state.products.length,
+        lowCount, highCount, profitPass, descPass,
+        photoUrlPass, storePhotoCount, runtimeOkCount, runtimeFailedCount,
+        minLowM, minHighM
+      };
     }
 
     function renderAdmPricing() {
@@ -2298,26 +3114,71 @@
 
     function renderAdmCatalog() {
       const a = runFullAudit();
+      const hasFailures = a.runtimeFailedCount > 0;
+      const runtimeLabel = state.probingPhotos
+        ? `⏳ Проверка... (${a.runtimeOkCount}/${a.total})`
+        : hasFailures
+          ? `⚠️ Ошибок: ${a.runtimeFailedCount} (OK: ${a.runtimeOkCount}/${a.total})`
+          : `✅ ${a.runtimeOkCount}/${a.total} Загружено`;
+
       document.getElementById('qaAuditBanner').innerHTML = `
-        <div class="bg-card border border-main rounded-2xl p-3.5"><div class="text-[11px] text-secondary">Store CDN Photos Linked</div><div class="text-sm font-extrabold mt-0.5 text-primary">📷 ${a.storePhotoCount}/${a.total} Live CDN</div></div>
-        <div class="bg-card border border-main rounded-2xl p-3.5"><div class="text-[11px] text-secondary">Working Product Photos</div><div class="text-sm font-extrabold mt-0.5" style="color:var(--success)">✅ ${a.photoPass}/${a.total} Active</div></div>
-        <div class="bg-card border border-main rounded-2xl p-3.5"><div class="text-[11px] text-secondary">Profit Rules (15% / 10%)</div><div class="text-sm font-extrabold mt-0.5" style="color:var(--success)">✅ ${a.profitPass}/${a.total} PASS</div></div>
-        <div class="bg-card border border-main rounded-2xl p-3.5"><div class="text-[11px] text-secondary">Tier Split</div><div class="text-sm font-extrabold text-primary mt-0.5">${a.lowCount} &lt;15k · ${a.highCount} 15k+</div></div>
+        <div class="bg-card border border-main rounded-2xl p-3.5">
+          <div class="text-[11px] text-secondary">Runtime Photo Check</div>
+          <div class="text-sm font-extrabold mt-0.5" style="color:${hasFailures ? 'var(--danger)' : 'var(--success)'}">${escapeHTML(runtimeLabel)}</div>
+        </div>
+        <div class="bg-card border border-main rounded-2xl p-3.5">
+          <div class="text-[11px] text-secondary">Store CDN Photos Linked</div>
+          <div class="text-sm font-extrabold mt-0.5 text-primary">📷 ${a.storePhotoCount}/${a.total} Live CDN</div>
+        </div>
+        <div class="bg-card border border-main rounded-2xl p-3.5">
+          <div class="text-[11px] text-secondary">Profit Rules (15% / 10%)</div>
+          <div class="text-sm font-extrabold mt-0.5" style="color:var(--success)">✅ ${a.profitPass}/${a.total} PASS</div>
+        </div>
+        <div class="bg-card border border-main rounded-2xl p-3.5">
+          <div class="text-[11px] text-secondary">Tier Split</div>
+          <div class="text-sm font-extrabold text-primary mt-0.5">${a.lowCount} &lt;15k · ${a.highCount} 15k+</div>
+        </div>
       `;
 
-      const q = (document.getElementById('admCatSearch')?.value || '').toLowerCase().trim();
-      const rows = state.products.filter(p => !q || `${p.id} ${p.title.ru} ${p.title.hy} ${p.title.en} ${p.spec} ${p.platform}`.toLowerCase().includes(q));
+      const brokenBtn = document.getElementById('admBrokenFilterBtn');
+      if (brokenBtn) {
+        brokenBtn.className = state.admBrokenOnly
+          ? 'px-3 py-2 rounded-xl badge-danger text-xs font-extrabold'
+          : 'px-3 py-2 rounded-xl btn-subtle text-xs font-semibold';
+        brokenBtn.textContent = `⚠️ С ошибкой фото (${a.runtimeFailedCount})`;
+      }
 
-      document.getElementById('admCatalogBody').innerHTML = rows.map(p => {
+      const q = (document.getElementById('admCatSearch')?.value || '').toLowerCase().trim();
+      let rows = state.products.filter(p => !q || `${p.id} ${p.title.ru} ${p.title.hy} ${p.title.en} ${p.spec} ${p.platform}`.toLowerCase().includes(q));
+      if (state.admBrokenOnly) {
+        rows = rows.filter(p => state.imageRuntime[p.id]?.status === 'failed');
+      }
+
+      const tbody = document.getElementById('admCatalogBody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-secondary">${state.admBrokenOnly ? '✅ Все фотографии успешно загружены! Товаров с битыми ссылками нет.' : 'Ничего не найдено.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(p => {
         const pr = calculatePricing(p.buyCNY, p.weightKg, 1);
         const tierCls = pr.finalAmd < state.settings.thresholdAmd ? 'badge-accent' : 'badge-secondary';
         const isStoreImg = p.photoVerifiedFromStore || isChineseStoreImageUrl(p.image);
         const sourceHref = safeUrl(p.sourceUrl) || buildChineseStoreUrl(p.platform, p.imgKey, p.spec);
+        const rt = state.imageRuntime[p.id];
+        const isFailed = rt && rt.status === 'failed';
+
+        let runtimeBadgeHtml = `<span data-adm-photo-badge="${p.id}" class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-md bg-subtle text-secondary mt-1">⏳ Проверка...</span>`;
+        if (isFailed) {
+          runtimeBadgeHtml = `<span data-adm-photo-badge="${p.id}" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md badge-danger mt-1">⚠️ Не загрузилось (0×0)</span>`;
+        } else if (rt && (rt.status === 'ok' || rt.status === 'retried_ok')) {
+          runtimeBadgeHtml = `<span data-adm-photo-badge="${p.id}" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md badge-success mt-1">✓ ${rt.width}×${rt.height}px${rt.status === 'retried_ok' ? ' (retry)' : ''}</span>`;
+        }
 
         return `
-          <tr class="hover:bg-subtle/60">
+          <tr data-adm-prod-row="${p.id}" class="hover:bg-subtle/60 transition ${isFailed ? 'row-photo-failed' : ''}">
             <td class="py-2.5 pr-3 flex items-center gap-2.5">
-              <img src="${escapeHTML(safeUrl(p.image) || makeFallbackSvg(p.title.ru, p.category))}" referrerpolicy="no-referrer" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-main" />
+              <img src="${escapeHTML(safeUrl(p.image) || makeFallbackSvg(p.title.ru, p.category))}" alt="#${p.id}" referrerpolicy="no-referrer" data-adm-img-id="${p.id}" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-main adm-row-img" />
               <div class="min-w-0">
                 <div class="font-semibold text-primary text-xs truncate max-w-[230px]">${escapeHTML(p.title[state.locale] || p.title.ru)}</div>
                 <div class="text-[11px] text-muted flex items-center gap-1.5 mt-0.5">
@@ -2328,9 +3189,12 @@
               </div>
             </td>
             <td class="py-2.5 px-2">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isStoreImg ? 'badge-success' : 'badge-warning'}">
-                ${isStoreImg ? '✅ Store CDN' : '🖼️ Studio'}
-              </span>
+              <div class="flex flex-col items-start">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isStoreImg ? 'badge-success' : 'badge-warning'}">
+                  ${isStoreImg ? '✅ Store CDN' : '🖼️ Studio'}
+                </span>
+                ${runtimeBadgeHtml}
+              </div>
             </td>
             <td class="py-2.5 px-2 font-mono text-xs text-secondary">¥${p.buyCNY}</td>
             <td class="py-2.5 px-2 font-bold text-xs text-primary">${escapeHTML(formatMoney(pr.finalAmd))}</td>
@@ -2343,6 +3207,11 @@
           </tr>
         `;
       }).join('');
+
+      tbody.querySelectorAll('img.adm-row-img').forEach(img => {
+        const p = state.products.find(x => x.id === Number(img.dataset.admImgId));
+        bindManagedImage(img, p);
+      });
     }
 
     function openEditModal(id) {
@@ -2362,8 +3231,11 @@
         <form id="editProdForm" class="space-y-3 text-sm">
           <div class="flex items-center gap-3 bg-subtle p-3 rounded-xl border border-main">
             <img id="editImgPreview" src="${escapeHTML(safeUrl(p.image) || makeFallbackSvg(p.title.ru, p.category))}" referrerpolicy="no-referrer" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-main" />
-            <div class="flex-1 space-y-1.5">
-              <label class="block text-xs font-semibold text-secondary">Direct Photo URL from ${escapeHTML(p.platform)} (no-referrer enabled)</label>
+            <div class="flex-1 space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-xs font-semibold text-secondary">Direct Photo URL (${escapeHTML(p.platform)} CDN / HTTPS)</label>
+                <span id="editImgLiveStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-md badge-accent">Ready</span>
+              </div>
               <input id="edImg" type="url" required value="${escapeHTML(p.image)}" class="w-full px-3 py-2 rounded-xl input-field text-xs" />
             </div>
           </div>
@@ -2383,7 +3255,7 @@
           <div><label class="block text-xs font-semibold text-secondary mb-1">Description (RU)</label><textarea id="edDescRu" rows="2" class="w-full px-3 py-2 rounded-xl input-field text-xs">${escapeHTML(p.desc.ru)}</textarea></div>
           <div class="flex items-center gap-2 pt-1">
             <input id="edVerified" type="checkbox" class="w-4 h-4 rounded" ${p.photoVerifiedFromStore || isChineseStoreImageUrl(p.image) ? 'checked' : ''} />
-            <label for="edVerified" class="text-xs font-semibold text-primary">Mark photo as verified directly from ${escapeHTML(p.platform)}</label>
+            <label for="edVerified" class="text-xs font-semibold text-primary">Mark photo as verified directly from ${escapeHTML(p.platform)} CDN</label>
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" data-action="close-edit" class="px-4 py-2 rounded-xl btn-subtle text-xs font-semibold">Cancel</button>
@@ -2391,10 +3263,26 @@
           </div>
         </form>
       `;
+
+      const prevImg = document.getElementById('editImgPreview');
+      const liveBadge = document.getElementById('editImgLiveStatus');
+      prevImg.addEventListener('load', () => {
+        if (prevImg.complete && prevImg.naturalWidth > 0) {
+          liveBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md badge-success';
+          liveBadge.textContent = `✓ ${prevImg.naturalWidth}×${prevImg.naturalHeight}`;
+        }
+      });
+      prevImg.addEventListener('error', () => {
+        liveBadge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-md badge-danger';
+        liveBadge.textContent = '⚠️ Load Error';
+      });
+
       document.getElementById('edImg').addEventListener('input', (ev) => {
         const u = safeUrl(ev.target.value);
         if (u) {
-          document.getElementById('editImgPreview').src = u;
+          liveBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md badge-warning';
+          liveBadge.textContent = '⏳ Checking...';
+          prevImg.src = u;
           if (isChineseStoreImageUrl(u)) document.getElementById('edVerified').checked = true;
         }
       });
@@ -2406,8 +3294,12 @@
       if (!raw) return;
       const lines = raw.split(/\r?\n/);
       let updated = 0;
+      const touchedProducts = [];
+
       lines.forEach(line => {
-        const parts = line.split('|').map(s => s.trim());
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const parts = trimmed.split(/\||\t|;/).map(s => s.trim());
         if (parts.length < 2) return;
         const id = parseInt(parts[0], 10);
         const imgUrl = safeUrl(parts[1]);
@@ -2416,37 +3308,54 @@
         if (prod && imgUrl) {
           prod.image = imgUrl;
           prod.photoVerifiedFromStore = true;
-          if (srcUrl) prod.sourceUrl = srcUrl;
+          if (srcUrl) {
+            prod.sourceUrl = srcUrl;
+            const detPlat = detectPlatformFromUrl(srcUrl);
+            if (detPlat) prod.platform = detPlat;
+          } else {
+            const detFromImg = detectPlatformFromUrl(imgUrl);
+            if (detFromImg) prod.platform = detFromImg;
+          }
+          delete state.imageRuntime[prod.id];
+          touchedProducts.push(prod);
           updated++;
         }
       });
+
       if (updated > 0) {
         saveAppState();
+        Promise.all(touchedProducts.map(p => probeSingleProductImage(p))).then(() => {
+          renderAll();
+        });
         renderAll();
-        showToast(`✅ Synced ${updated} store photo(s)!`, 'success');
+        showToast(`✅ Обновлено и отправлено на проверку фото: ${updated}`, 'success');
       } else {
-        showToast('Format: ID | https://...jpg', 'error');
+        showToast('Формат: ID | https://...jpg | https://... (опц.)', 'error');
       }
     }
 
     function renderAdmIntegrations() {
       const s = state.settings;
+      document.getElementById('secWhatsapp').value = s.whatsappNumber || OFFICIAL_CONTACTS.whatsappRaw;
+      document.getElementById('secPhoneCall').value = s.phoneCallNumber || OFFICIAL_CONTACTS.phoneRaw;
+      document.getElementById('secTgChannel').value = s.telegramChannelUrl || OFFICIAL_CONTACTS.telegramChannel;
+      document.getElementById('secEmail').value = s.supportEmail || OFFICIAL_CONTACTS.email;
       document.getElementById('secTgToken').value = s.tgBotToken || '';
       document.getElementById('secTgChat').value = s.tgChatId || '';
       document.getElementById('secSheets').value = s.sheetsWebhook || '';
-      document.getElementById('secWhatsapp').value = s.whatsappNumber || '';
       document.getElementById('secPinEnabled').checked = Boolean(s.pinEnabled);
 
       const a = runFullAudit();
       document.getElementById('securityAuditList').innerHTML = [
-        ['✅ No-Referrer Chinese CDN Support', 'All <img> tags use referrerpolicy="no-referrer" for 1688/Taobao/Poizon/PDD CDN photos.'],
-        ['✅ Store Photo Sync Status', `${a.storePhotoCount}/${a.total} live store CDN URLs linked (${a.photoPass}/${a.total} working photos total).`],
+        ['✅ Official ArmChin Contacts Active', `WA: ${s.whatsappNumber} · Call: ${s.phoneCallNumber} · Email: ${s.supportEmail}`],
+        ['✅ No-Referrer & Auto-Retry CDN Loader', 'All <img> tags enforce referrerpolicy="no-referrer", automatic retry with fallback param, and naturalWidth > 0 check.'],
+        ['✅ Store Photo Sync Status', `${a.storePhotoCount}/${a.total} live store CDN URLs linked (${a.photoUrlPass}/${a.total} valid HTTPS URLs).`],
         ['✅ 100/100 Profit Margin Audit', `${a.profitPass}/${a.total} items pass >=15% (<15k ֏) & >=10% (15k+ ֏).`],
-        ['✅ XSS & URL Sanitization', 'escapeHTML() and safeUrl() enforced on all rendered strings.']
+        ['✅ XSS & URL Sanitization (v7)', 'escapeHTML(), safeUrl(), safeTelHref() & safeMailtoHref() enforced across all dynamic templates.']
       ].map(([t1, t2]) => `
         <div class="p-3 rounded-xl bg-subtle border border-main">
           <div class="font-bold text-primary text-xs sm:text-sm">${escapeHTML(t1)}</div>
-          <div class="text-xs text-secondary mt-0.5">${escapeHTML(t2)}</div>
+          <div class="text-xs text-secondary mt-0.5 break-words">${escapeHTML(t2)}</div>
         </div>
       `).join('');
     }
@@ -2454,7 +3363,7 @@
     // ==================== WEBHOOKS & UTILITIES ====================
     async function sendWebhooks(order) {
       const s = state.settings;
-      const text = `🚀 Armchin ORDER ${order.id}\n👤 ${order.customer.name} (${order.customer.phone})\n📍 ${order.customer.address}\n💰 Total: ${Math.round(order.totalAmd)} AMD | Profit: +${Math.round(order.profitAmd)} AMD`;
+      const text = `🚀 ArmChin ORDER ${order.id}\n👤 ${order.customer.name} (${order.customer.phone})\n📍 ${order.customer.address}\n💰 Total: ${Math.round(order.totalAmd)} AMD | Profit: +${Math.round(order.profitAmd)} AMD`;
       if (s.tgBotToken && s.tgChatId) {
         try {
           await fetch(`https://api.telegram.org/bot${encodeURIComponent(s.tgBotToken)}/sendMessage`, {
@@ -2471,6 +3380,14 @@
     }
 
     function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(t().toastCopied, 'success')).catch(() => fallbackCopy(txt));
+        return;
+      }
+      fallbackCopy(txt);
+    }
+
+    function fallbackCopy(txt) {
       const ta = document.createElement('textarea');
       ta.value = txt;
       ta.style.position = 'fixed';
@@ -2533,6 +3450,19 @@
         renderCatalog();
         document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
       }
+      else if (act === 'reset-filters') {
+        state.category = 'all';
+        state.platformFilter = 'all';
+        state.tierFilter = 'all';
+        state.searchQuery = '';
+        state.visibleCount = 25;
+        document.getElementById('headerSearchInput').value = '';
+        document.getElementById('mobileSearchInput').value = '';
+        renderCategories();
+        renderPlatformFilters();
+        renderTierPills();
+        renderCatalog();
+      }
       else if (act === 'toggle-mode') {
         if (state.mode === 'admin') {
           state.mode = 'storefront';
@@ -2573,12 +3503,14 @@
         state.category = btn.dataset.cat;
         state.visibleCount = 25;
         renderCategories();
+        renderTierPills();
         renderCatalog();
       }
       else if (act === 'set-plat-filter') {
         state.platformFilter = btn.dataset.plat;
         state.visibleCount = 25;
         renderPlatformFilters();
+        renderTierPills();
         renderCatalog();
       }
       else if (act === 'set-tier') {
@@ -2641,6 +3573,10 @@
           renderCartDrawer();
         }
       }
+      else if (act === 'cart-wa-quick') {
+        const waUrl = buildWhatsAppUrl(buildCartWaMessage());
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
       else if (act === 'track-last') {
         document.getElementById('cartDrawer').classList.add('hidden');
         document.getElementById('trackInput').value = btn.dataset.id;
@@ -2649,11 +3585,16 @@
       }
       else if (act === 'set-calc-plat') {
         state.calcPlatform = btn.dataset.plat;
+        state.calcAutoDetectedPlat = null;
         renderCalcPlatforms();
         updateBuyoutCalc();
       }
       else if (act === 'submit-buyout') {
         submitBuyoutOrder();
+      }
+      else if (act === 'calc-wa-direct') {
+        const waUrl = buildWhatsAppUrl(buildCalcWaMessage());
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
       else if (act === 'track-order') {
         trackOrder();
@@ -2661,10 +3602,18 @@
       else if (act === 'fill-track') {
         document.getElementById('trackInput').value = btn.dataset.id;
         trackOrder();
+        document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
       }
       else if (act === 'adm-tab') {
         state.adminTab = btn.dataset.tab;
         renderAdminView();
+      }
+      else if (act === 'probe-all-photos') {
+        probeAllCatalogImages(true);
+      }
+      else if (act === 'toggle-broken-only') {
+        state.admBrokenOnly = !state.admBrokenOnly;
+        renderAdmCatalog();
       }
       else if (act === 'toggle-bulk-sync') {
         document.getElementById('bulkPhotoSyncBox').classList.toggle('hidden');
@@ -2675,7 +3624,7 @@
       else if (act === 'copy-brief') {
         const o = state.orders.find(x => x.id === btn.dataset.id);
         if (o) {
-          const brief = `=== Armchin BUYER SHEET (采购单) ===\nOrder: ${o.id}\nClient: ${o.customer.name} (${o.customer.phone})\nAddress: ${o.customer.address}\nItems:\n` +
+          const brief = `=== ArmChin BUYER SHEET (采购单) ===\nOrder: ${o.id}\nClient: ${o.customer.name} (${o.customer.phone})\nAddress: ${o.customer.address}\nItems:\n` +
             o.items.map((i, n) => `${n + 1}. ${i.title} | Qty: ${i.qty} | Buy: ¥${i.buyCNY} | Weight: ${i.weightKg}kg | ${i.platform}`).join('\n');
           copyText(brief);
         }
@@ -2700,21 +3649,26 @@
         state.editProductId = null;
       }
       else if (act === 'export-json') {
-        const blob = new Blob([JSON.stringify({ version: 6, settings: state.settings, products: state.products, orders: state.orders }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ version: 7, settings: state.settings, products: state.products, orders: state.orders }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'armchin-v6-100.json';
+        a.download = 'armchin-v7-100.json';
         a.click();
         URL.revokeObjectURL(url);
       }
       else if (act === 'save-security') {
+        state.settings.whatsappNumber = document.getElementById('secWhatsapp').value.trim() || OFFICIAL_CONTACTS.whatsappRaw;
+        state.settings.phoneCallNumber = document.getElementById('secPhoneCall').value.trim() || OFFICIAL_CONTACTS.phoneRaw;
+        state.settings.telegramChannelUrl = safeUrl(document.getElementById('secTgChannel').value.trim()) || OFFICIAL_CONTACTS.telegramChannel;
+        const em = document.getElementById('secEmail').value.trim();
+        state.settings.supportEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(em) ? em : OFFICIAL_CONTACTS.email;
         state.settings.tgBotToken = document.getElementById('secTgToken').value.trim();
         state.settings.tgChatId = document.getElementById('secTgChat').value.trim();
         state.settings.sheetsWebhook = document.getElementById('secSheets').value.trim();
-        state.settings.whatsappNumber = document.getElementById('secWhatsapp').value.trim();
         state.settings.pinEnabled = document.getElementById('secPinEnabled').checked;
         saveAppState();
+        renderAll();
         showToast(t().toastSaved, 'success');
       }
       else if (act === 'test-tg') {
@@ -2723,7 +3677,7 @@
         } else {
           fetch(`https://api.telegram.org/bot${encodeURIComponent(state.settings.tgBotToken)}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: state.settings.tgChatId, text: '✅ Armchin v6 Marketplace Connected!' })
+            body: JSON.stringify({ chat_id: state.settings.tgChatId, text: '✅ ArmChin v7 Marketplace Connected!' })
           }).then(r => showToast(r.ok ? 'Telegram OK!' : 'Telegram Error', r.ok ? 'success' : 'error')).catch(() => showToast('Network Error', 'error'));
         }
       }
@@ -2736,9 +3690,10 @@
         state.orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
         state.cart = [];
         state.favorites = [];
+        state.imageRuntime = {};
         saveAppState();
         renderAll();
-        showToast('Verified 100-item catalog restored', 'success');
+        showToast('Verified 100-item catalog & ArmChin contacts restored', 'success');
       }
     });
 
@@ -2751,6 +3706,7 @@
         document.getElementById('headerSearchInput').value = val;
         document.getElementById('mobileSearchInput').value = val;
         state.visibleCount = 25;
+        renderTierPills();
         renderCatalog();
       }, 140);
     }
@@ -2760,6 +3716,13 @@
     document.getElementById('sortSelect').addEventListener('change', (e) => {
       state.sortBy = e.target.value;
       renderCatalog();
+    });
+
+    // Auto-detect marketplace platform when pasting/typing URL in Buyout Calculator
+    const calcUrlEl = document.getElementById('calcUrl');
+    calcUrlEl.addEventListener('input', (e) => handleCalcUrlAutoDetect(e.target.value));
+    calcUrlEl.addEventListener('paste', (e) => {
+      setTimeout(() => handleCalcUrlAutoDetect(e.target.value), 0);
     });
 
     ['calcCny', 'calcQty', 'calcWeight'].forEach(id => {
@@ -2785,6 +3748,7 @@
             if (d.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings);
             if (Array.isArray(d.products) && d.products.length) state.products = d.products;
             if (Array.isArray(d.orders)) state.orders = d.orders;
+            state.imageRuntime = {};
             saveAppState();
             renderAll();
             showToast(t().toastSaved, 'success');
@@ -2811,6 +3775,10 @@
           p.buyCNY = Math.max(1, parseFloat(document.getElementById('edCny').value) || p.buyCNY);
           p.weightKg = Math.max(0.02, parseFloat(document.getElementById('edWt').value) || p.weightKg);
           p.desc.ru = document.getElementById('edDescRu').value.trim() || p.desc.ru;
+          delete state.imageRuntime[p.id];
+          probeSingleProductImage(p).then(() => {
+            if (state.mode === 'admin' && state.adminTab === 'catalog') renderAdmCatalog();
+          });
           saveAppState();
           document.getElementById('editModal').classList.add('hidden');
           state.editProductId = null;
@@ -2824,6 +3792,7 @@
       if (e.key === 'Escape') {
         closeProductModal();
         document.getElementById('editModal').classList.add('hidden');
+        document.getElementById('cartDrawer').classList.add('hidden');
       }
     });
 
